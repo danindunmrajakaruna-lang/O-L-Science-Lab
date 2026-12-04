@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>O/L විද්‍යාව 10 & 11 - සම්පූර්ණ ප්‍රායෝගික විද්‍යාගාරය (40 ක්‍රියාකාරකම්)</title>
+<style>
+:root{
+  --bg:#090e1a;--panel:#131c2e;--panel2:#1b2740;--accent:#38bdf8;
+  --green:#22c55e;--warn:#f59e0b;--red:#ef4444;--purple:#8b5cf6;
+  --text:#f1f5f9;--muted:#94a3b8;--border:#2b3a59;
+}
+*{box-sizing:border-box;font-family:'Nirmala UI','Iskoola Pota','Noto Sans Sinhala','Segoe UI',sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.5;}
+.js-warn{background:#991b1b;color:#fff;padding:12px;text-align:center;font-weight:700;font-size:.9rem;}
+header{
+  background:linear-gradient(135deg,#0284c7,#1e3a8a);
+  padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);
+}
+header h1{margin:0;font-size:1.2rem;}
+header p{margin:2px 0 0;font-size:.8rem;color:#dbeafe;}
+.pill-btn{background:rgba(15,23,42,.75);color:#fff;border:1px solid #60a5fa;padding:6px 13px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.82rem;}
+
+.layout{display:grid;grid-template-columns:305px 1fr;min-height:calc(100vh - 68px);}
+@media(max-width:920px){.layout{grid-template-columns:1fr;}}
+
+.sidebar{background:#0f172a;border-right:1px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 68px);overflow-y:auto;}
+@media(max-width:920px){.sidebar{max-height:220px;border-right:none;border-bottom:1px solid var(--border);}}
+.filter-row{display:flex;gap:5px;}
+.fbtn{flex:1;padding:6px;border-radius:6px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;font-size:.78rem;font-weight:700;}
+.fbtn.active{background:var(--accent);color:#090e1a;border-color:var(--accent);}
+.search-box{width:100%;padding:8px 10px;border-radius:7px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.85rem;}
+.act-list{display:flex;flex-direction:column;gap:6px;}
+.act-item{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel);cursor:pointer;transition:.15s;font-size:.82rem;}
+.act-item:hover{border-color:var(--accent);}
+.act-item.active{background:#0369a1;border-color:#38bdf8;color:#fff;}
+.act-meta{font-size:.7rem;color:#93c5fd;font-weight:700;display:block;}
+
+.main{padding:14px;overflow-y:auto;}
+.head-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.head-bar h2{margin:0;font-size:1.12rem;color:var(--accent);}
+.u-badge{background:#0369a1;color:#e0f2fe;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:700;}
+
+.work-grid{display:grid;grid-template-columns:1.15fr .95fr;gap:14px;}
+@media(max-width:1050px){.work-grid{grid-template-columns:1fr;}}
+
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,.28);}
+.card h3{margin:0 0 10px;font-size:.96rem;color:#7dd3fc;border-bottom:1px solid var(--border);padding-bottom:6px;}
+
+.stage{
+  background:radial-gradient(circle at 50% 35%,#172542,#070b14);
+  border:1px solid var(--border);border-radius:10px;min-height:290px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+  padding:16px 14px 0;position:relative;overflow:hidden;
+}
+.bench{width:calc(100% + 28px);height:16px;background:linear-gradient(#334155,#1e293b);border-top:2px solid #475569;margin-top:10px;}
+.hud{position:absolute;top:10px;right:10px;background:rgba(15,23,42,.88);border:1px solid var(--border);padding:4px 10px;border-radius:7px;font-family:monospace;font-size:.86rem;color:#fde047;z-index:10;}
+.hud-l{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.88);border:1px solid var(--border);padding:4px 10px;border-radius:7px;font-size:.8rem;color:#7dd3fc;z-index:10;}
+
+.ctrl-group{display:flex;flex-direction:column;gap:8px;}
+.row{display:flex;gap:8px;flex-wrap:wrap;}
+.row>*{flex:1;min-width:110px;}
+select,button.btn{padding:9px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:.86rem;font-weight:600;}
+button.btn{background:#0284c7;border:none;cursor:pointer;transition:.15s;}
+button.btn:hover{filter:brightness(1.12);}
+button.btn-g{background:var(--green);}
+button.btn-w{background:var(--warn);color:#0f172a;}
+button.btn-r{background:var(--red);}
+button.btn-p{background:var(--purple);}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;}
+label.slbl{font-size:.82rem;font-weight:700;color:#cbd5e1;display:block;margin-top:4px;}
+
+.steps-box{background:#0f172a;border-left:4px solid var(--green);padding:10px 12px;border-radius:6px;font-size:.84rem;margin-bottom:10px;}
+.steps-box ol{margin:4px 0 0;padding-left:18px;}
+.obs-box{background:#172554;border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:.88rem;margin-top:10px;}
+.obs-warn{background:#451a03;border-left-color:var(--warn);}
+
+.tube-asm{position:relative;display:flex;flex-direction:column;align-items:center;transition:transform .5s ease;z-index:5;margin-bottom:6px;}
+.tube-asm.over-flame{animation:heatSway 1.4s ease-in-out infinite;}
+.tube-asm.shaking{animation:shakeV .25s ease-in-out 5;}
+@keyframes heatSway{0%,100%{transform:translate(-8px,-16px) rotate(22deg);}50%{transform:translate(10px,-20px) rotate(28deg);}}
+@keyframes shakeV{0%,100%{transform:rotate(0)}25%{transform:rotate(-15deg) translateX(-9px)}75%{transform:rotate(15deg) translateX(9px)}}
+.clamp{position:absolute;top:28px;right:-78px;width:82px;height:9px;background:linear-gradient(90deg,#94a3b8,#78350f 45%);border-radius:4px;opacity:0;transition:.3s;}
+.tube-asm.over-flame .clamp{opacity:1;}
+.tube{width:68px;height:155px;border:3.5px solid #cbd5e1;border-radius:0 0 34px 34px;position:relative;overflow:hidden;background:rgba(255,255,255,.05);}
+.beaker{width:130px;height:130px;border:3.5px solid #cbd5e1;border-top:none;border-radius:0 0 12px 12px;position:relative;overflow:hidden;background:rgba(255,255,255,.04);transition:transform .25s;}
+.beaker.shaking{animation:shakeV .25s ease-in-out 4;}
+.flask{width:120px;height:120px;border:3.5px solid #cbd5e1;border-radius:42% 42% 16px 16px;position:relative;overflow:hidden;background:rgba(255,255,255,.04);}
+.flask.shaking{animation:shakeV .25s ease-in-out 4;}
+.liq{position:absolute;bottom:0;left:-8px;right:-8px;height:0%;background:#e2e8f0;transition:height .5s ease,background .7s ease;}
+.liq.slosh{animation:slosh .28s ease-in-out 4;}
+@keyframes slosh{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg) skewY(-3deg)}70%{transform:rotate(6deg) skewY(3deg)}}
+.top-band{position:absolute;top:0;left:0;right:0;height:20px;background:transparent;transition:background .7s;}
+.solid-bed{position:absolute;bottom:4px;left:14px;right:14px;height:10px;border-radius:5px;background:transparent;transition:background .4s;}
+
+.drop-anim{position:absolute;top:38px;left:50%;width:9px;height:12px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:translateX(-50%);opacity:0;z-index:15;pointer-events:none;}
+.drop-anim.go{animation:dropF .5s ease-in forwards;}
+@keyframes dropF{0%{top:38px;opacity:1}85%{top:165px;opacity:1}100%{top:175px;opacity:0}}
+
+.steam{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:36px;height:36px;opacity:0;pointer-events:none;transition:opacity .3s;}
+.steam.on{opacity:1;}
+.swisp{position:absolute;bottom:0;width:10px;height:16px;background:rgba(255,255,255,.35);border-radius:50%;filter:blur(4px);animation:stUp 1.3s infinite ease-out;}
+@keyframes stUp{0%{transform:translateY(0) scale(.8);opacity:.6}100%{transform:translateY(-40px) scale(2);opacity:0}}
+
+.bub{position:absolute;bottom:8px;width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.8);animation:bUp .85s infinite ease-in;pointer-events:none;}
+@keyframes bUp{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(-90px);opacity:0}}
+
+.burner{display:flex;flex-direction:column;align-items:center;margin-top:2px;z-index:4;}
+.flm{width:36px;height:52px;display:flex;justify-content:center;align-items:flex-end;opacity:0;transform:scaleY(.2);transform-origin:bottom;transition:.25s;position:relative;}
+.flm.on{opacity:1;transform:scaleY(1);}
+.flm-o{width:24px;height:46px;border-radius:50% 50% 25% 25%;background:radial-gradient(circle at 50% 75%,#60a5fa,#3b82f6 60%,transparent);filter:blur(.8px) drop-shadow(0 0 10px #38bdf8);animation:fd .13s infinite alternate;}
+.flm-i{position:absolute;bottom:2px;width:11px;height:24px;border-radius:50% 50% 25% 25%;background:radial-gradient(circle at bottom,#e0f2fe,#38bdf8);animation:fd .1s infinite alternate-reverse;}
+.flm.yel .flm-o{width:28px;height:50px;background:radial-gradient(circle at 50% 70%,#fef08a,#f97316 60%,#ef4444);filter:blur(.8px) drop-shadow(0 0 14px #f97316);}
+.flm.yel .flm-i{background:radial-gradient(circle at bottom,#fff,#fde047);}
+@keyframes fd{0%{transform:scaleY(.92) skewX(-2deg)}100%{transform:scaleY(1.08) skewX(2deg)}}
+.b-stem{width:14px;height:36px;background:linear-gradient(90deg,#64748b,#cbd5e1,#475569);}
+.b-base{width:48px;height:10px;background:#334155;border-radius:5px 5px 2px 2px;}
+
+canvas.sim-canvas{width:100%;max-width:560px;aspect-ratio:540/300;height:auto;background:#070d18;border-radius:8px;border:1px solid var(--border);display:block;margin:0 auto 10px;}
+
+.scope-view{width:210px;height:210px;border-radius:50%;border:8px solid #334155;background:#f8fafc;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 28px rgba(0,0,0,.45),0 0 20px rgba(56,189,248,.2);margin:10px auto;}
+.scope-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:filter .2s,transform .3s;}
+</style>
+</head>
+<body>
+
+<div id="jsWarn" class="js-warn">⚠️ JavaScript ක්‍රියාත්මක නොවේ! කරුණාකර මෙම File එක දුරකථනයේ HTML Viewer වෙනුවට <b>Google Chrome</b> හෝ <b>Microsoft Edge</b> Browser එකෙන් Open කරන්න.</div>
+
+<header>
+  <div>
+    <h1>🔬 O/L විද්‍යාව (10 & 11 ශ්‍රේණි) — සම්පූර්ණ ප්‍රායෝගික විද්‍යාගාරය</h1>
+    <p>පෙළපොත් දෙකෙහිම ඒකක ආවරණය වන අන්තර්ක්‍රියාකාරී ක්‍රියාකාරකම් 40ක්</p>
+  </div>
+  <button id="sndBtn" class="pill-btn" onclick="toggleSnd()">🔊 ශබ්දය: ON</button>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="filter-row">
+      <button class="fbtn active" onclick="setFilter('all',this)">සියල්ල (40)</button>
+      <button class="fbtn" onclick="setFilter('10',this)">10 ශ්‍රේණිය (19)</button>
+      <button class="fbtn" onclick="setFilter('11',this)">11 ශ්‍රේණිය (21)</button>
+    </div>
+    <input id="searchInp" class="search-box" placeholder="🔍 පරීක්ෂණය සොයන්න (උදා: ඕම්, කාච, අම්ල)..." oninput="renderList()"/>
+    <div id="actList" class="act-list"></div>
+  </aside>
+
+  <main class="main">
+    <div class="head-bar">
+      <h2 id="actTitle">ක්‍රියාකාරකම</h2>
+      <span id="actUnit" class="u-badge">ඒකකය</span>
+    </div>
+
+    <div class="work-grid">
+      <div class="card">
+        <h3>🧪 සජීවී පරීක්ෂණ බංකුව (Interactive Apparatus)</h3>
+        <div id="simStage" class="stage"></div>
+        <div id="obsBox" class="obs-box">නිරීක්ෂණය මෙහි දිස්වේ.</div>
+      </div>
+
+      <div class="card">
+        <h3>📋 පෙළපොතේ ක්‍රියාකාරකම් පියවර හා පාලක</h3>
+        <div id="stepsBox" class="steps-box"></div>
+        <div id="simControls" class="ctrl-group"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+document.getElementById('jsWarn').style.display='none';
+window.onerror=function(msg){
+  const ob=document.getElementById('obsBox');
+  if(ob){ob.className='obs-box obs-warn';ob.innerText='දෝෂයක්: '+msg;}
+};
+
+// ================= SOUND ENGINE =================
+let sndOn=true, actx=null;
+function toggleSnd(){sndOn=!sndOn;document.getElementById('sndBtn').innerText=sndOn?'🔊 ශබ්දය: ON':'🔇 ශබ්දය: OFF';}
+function sfx(type,freq=440){
+  if(!sndOn) return;
+  try{
+    if(!actx) actx=new(window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const t=actx.currentTime, o=actx.createOscillator(), g=actx.createGain();
+    if(type==='drop'){o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(300,t+.08);g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.09);}
+    else if(type==='pop'){o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(45,t+.18);g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.2);}
+    else if(type==='tone'){o.type='sine';o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.36);}
+    else if(type==='shake'){const b=actx.createBuffer(1,actx.sampleRate*.22,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.1;const s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(t);}
+  }catch(e){}
+}
+
+// ================= 40 ACTIVITIES DATA =================
+const ACTS=[
+  {id:'g10_1_1',g:'10',u:'10 ශ්‍රේණිය • 1. ජීවයේ රසායනික පදනම',t:'1.1 පිෂ්ඨය හඳුනාගැනීම (අයඩීන් පරීක්ෂාව)',eng:'chem',cfg:{mode:'food',sample:'starch',reagent:'iodine'},steps:['පරීක්ෂණ නළයට පිෂ්ඨ ද්‍රාවණය (බත්/පිටි) වත් කරන්න.','Dropper මගින් අයඩීන් ද්‍රාවණ බිංදු කිහිපයක් එක් කරන්න.','නළය සොලවා වර්ණ විපර්යාසය නිරීක්ෂණය කරන්න.']},
+  {id:'g10_1_2',g:'10',u:'10 ශ්‍රේණිය • 1. ජීවයේ රසායනික පදනම',t:'1.2 ග්ලූකෝස් හඳුනාගැනීම (බෙනඩික්ට් පරීක්ෂාව)',eng:'chem',cfg:{mode:'food',sample:'glucose',reagent:'benedict'},steps:['නළයට ග්ලූකෝස් ද්‍රාවණය වත් කරන්න.','බෙනඩික්ට් ද්‍රාවණ බිංදු දමා නළය සොලවන්න.','බන්සන් දැල්ල ON කර අඬුවෙන් අල්ලා දැල්ලෙන් රත් කරන්න (නිල්→කොළ→කහ→ගඩොල් රතු).']},
+  {id:'g10_1_3',g:'10',u:'10 ශ්‍රේණිය • 1. ජීවයේ රසායනික පදනම',t:'1.3 ප්‍රෝටීන් හඳුනාගැනීම (බයියුරෙට් පරීක්ෂාව)',eng:'chem',cfg:{mode:'food',sample:'protein',reagent:'biuret'},steps:['නළයට බිත්තර සුදු මද ද්‍රාවණය දමන්න.','NaOH බිංදු දමා පසුව CuSO₄ බිංදු දමන්න.','නළය සොලවා දම් (Purple) පැහැය නිරීක්ෂණය කරන්න.']},
+  {id:'g10_1_4',g:'10',u:'10 ශ්‍රේණිය • 1. ජීවයේ රසායනික පදනම',t:'1.4 ලිපිඩ හඳුනාගැනීම (සුඩාන් III පරීක්ෂාව)',eng:'chem',cfg:{mode:'food',sample:'lipid',reagent:'sudan'},steps:['ජලය හා පොල් තෙල් මිශ්‍රණය නළයට දමන්න.','සුඩාන් III ප්‍රතිකාරක බිංදු එක් කරන්න.','හොඳින් සොලවා රතු තෙල් ස්තරය ඉහළින් වෙන්වීම බලන්න.']},
+  {id:'g10_2_1',g:'10',u:'10 ශ්‍රේණිය • 2. සරල රේඛීය චලිතය',t:'2.1 සරල රේඛීය චලිතය හා s-t / v-t ප්‍රස්තාර',eng:'phys',cfg:{mode:'motion'},steps:['ආරම්භක ප්‍රවේගය (u) සහ ත්වරණය (a) සකසන්න.','ට්‍රොලිය චලනය කර s-t සහ v-t ප්‍රස්තාර හැඩය නිරීක්ෂණය කරන්න.']},
+  {id:'g10_4_1',g:'10',u:'10 ශ්‍රේණිය • 4. චලිතය පිළිබඳ නිව්ටන් නියම',t:'4.1 නිව්ටන්ගේ 2 වන නියමය (F = ma)',eng:'phys',cfg:{mode:'newton'},steps:['කප්පිය මත එල්ලන බලය (F) සහ ට්‍රොලි ස්කන්ධය (m) තෝරන්න.','ට්‍රොලිය මුදාහැර ත්වරණය (a = F/m) මැන බලන්න.']},
+  {id:'g10_5_1',g:'10',u:'10 ශ්‍රේණිය • 5. ඝර්ෂණය',t:'5.1 ස්ථිතික, සීමාකාරී හා ගතික ඝර්ෂණ බලය',eng:'phys',cfg:{mode:'friction'},steps:['පෘෂ්ඨය (වීදුරු/ලී/වැලි කඩදාසි) තෝරන්න.','දුනු තරාදියෙන් අදින බලය වැඩි කරමින් කුට්ටිය ලිස්සන සීමාකාරී ලක්ෂ්‍යය සොයන්න.']},
+  {id:'g10_6_1',g:'10',u:'10 ශ්‍රේණිය • 6. ශාක හා සත්ත්ව සෛල',t:'6.1 ළූණු සිවිය හා කම්මුල් සෛල අන්වීක්ෂ නිරීක්ෂණය',eng:'scope',cfg:{slides:['onion','cheek']},steps:['ළූණු සිවිය හෝ කම්මුල් සෛල ස්ලයිඩය තෝරා සායම් බිංදුව දමන්න.','වැස්මකින් ආවරණය කර කාච විශාලනය (4x→40x) හා Focus සකසන්න.']},
+  {id:'g10_9_1',g:'10',u:'10 ශ්‍රේණිය • 9. සම්ප්‍රයුක්ත බලය',t:'9.1 ඒකරේඛීය හා ආනත බල දෙකක සම්ප්‍රයුක්තය',eng:'phys',cfg:{mode:'resultant'},steps:['F₁, F₂ බල අගයන් හා ඒවා අතර කෝණය (θ) වෙනස් කරන්න.','සම්ප්‍රයුක්ත බලයේ විශාලත්වය හා දිශාව නිරීක්ෂණය කරන්න.']},
+  {id:'g10_10_1',g:'10',u:'10 ශ්‍රේණිය • 10. රසායනික බන්ධන',t:'10.1 අයනික හා සහසංයුජ සංයෝගවල සන්නායකතාව',eng:'chem',cfg:{mode:'conduct'},steps:['ඝන NaCl, NaCl ජලීය ද්‍රාවණය, සීනි ද්‍රාවණය හෝ ආස්‍රැත ජලය තෝරන්න.','ඉලෙක්ට්‍රෝඩ ගිල්වා ස්විචය ON කර බුබුල දැල්වේදැයි බලන්න.']},
+  {id:'g10_11_1',g:'10',u:'10 ශ්‍රේණිය • 11. බලයක භ්‍රමණ ආචරණය',t:'11.1 ඝූර්ණ මූලධර්මය සත්‍යාපනය (F₁d₁ = F₂d₂)',eng:'phys',cfg:{mode:'moments'},steps:['වම් හා දකුණු පස බර (F) හා විවර්තනයේ සිට දුර (d) සකසන්න.','මීටර් කෝදුව තිරස්ව සමතුලිත වන අවස්ථාව සොයන්න.']},
+  {id:'g10_12_1',g:'10',u:'10 ශ්‍රේණිය • 12. බල සමතුලිතතාව',t:'12.1 සමාන්තර නොවන බල තුනක සමතුලිතතාව',eng:'phys',cfg:{mode:'equil'},steps:['F₁, F₂ හා θ වෙනස් කර මුදුව සමතුලිත කරන 3 වන බලය බලන්න.','බල දෙකක සම්ප්‍රයුක්තය තෙවන බලයට සමාන හා ප්‍රතිවිරුද්ධ වන බව තහවුරු කරන්න.']},
+  {id:'g10_15_1',g:'10',u:'10 ශ්‍රේණිය • 15. ද්‍රවස්ථිති පීඩනය',t:'15.1 ද්‍රව පීඩනය ගැඹුර හා ඝනත්වය මත රඳා පැවතීම',eng:'hydro',cfg:{mode:'depth'},steps:['ජලය හෝ ලුණු ද්‍රාවණය තෝරා සිදුරු 3 ඇබ ගලවන්න.','පතුලටම ආසන්න සිදුරෙන් ජලය වැඩිම දුරකට විදින ආකාරය බලන්න.']},
+  {id:'g10_15_2',g:'10',u:'10 ශ්‍රේණිය • 15. ද්‍රවස්ථිති පීඩනය',t:'15.2 ද්‍රව කුළුණේ හැඩය අනුව පීඩනය (ක්‍රියාකාරකම 15.1)',eng:'hydro',cfg:{mode:'shape'},steps:['විවිධ හැඩැති සම්බන්ධිත නළ 5ට වර්ණ ජලය වත් කරන්න.','නළවල හැඩය වෙනස් වුවද සිරස් උස (h) සෑම නළයකම සමාන බව නිරීක්ෂණය කරන්න.']},
+  {id:'g10_15_3',g:'10',u:'10 ශ්‍රේණිය • 15. ද්‍රවස්ථිති පීඩනය',t:'15.3 ආකිමිඩීස් මූලධර්මය (යුරේකා බඳුන හා උත්ප්ලාවකතාව)',eng:'hydro',cfg:{mode:'arch'},steps:['වස්තුවේ වාතයේ බර (W₁) බලා සෙමින් යුරේකා බඳුනට ගිල්වන්න.','පිටාර නළයෙන් වැක්කෙරෙන ජලයේ බර = (W₁ - W₂) බව තහවුරු කරන්න.']},
+  {id:'g10_16_1',g:'10',u:'10 ශ්‍රේණිය • 16. පදාර්ථයේ වෙනස්වීම්',t:'16.1 H₂, CO₂ හා O₂ වායු නිපදවීම හා හඳුනාගැනීම',eng:'chem',cfg:{mode:'gas'},steps:['ඝන ද්‍රව්‍යය දමා අම්ලය / H₂O₂ වත් කර නළය සොලවන්න.','දැල්වෙන ඉරටුව / පුලිඟු ඉරටුව / හුනු දියර පරීක්ෂාව සිදු කරන්න.']},
+  {id:'g10_16_2',g:'10',u:'10 ශ්‍රේණිය • 16. පදාර්ථයේ වෙනස්වීම්',t:'16.2 ලෝහ සක්‍රියතා ශ්‍රේණිය හා විස්ථාපන ප්‍රතික්‍රියා',eng:'chem',cfg:{mode:'metal'},steps:['Mg, Zn, Fe, Cu ලෝහ තීරුවක් තෝරා CuSO₄ හෝ තනුක HCl නළයට දමන්න.','ප්‍රතික්‍රියා වේගය, තඹ තැන්පත් වීම හා නිල් පැහැය වෙනස් වීම බලන්න.']},
+  {id:'g10_17_1',g:'10',u:'10 ශ්‍රේණිය • 17. ප්‍රතික්‍රියා ශීඝ්‍රතාව',t:'17.1 පෘෂ්ඨ වර්ගඵලය, සාන්ද්‍රණය හා උෂ්ණත්වය බලපෑම',eng:'chem',cfg:{mode:'rate'},steps:['CaCO₃ කැබලි/කුඩු, HCl සාන්ද්‍රණය හා උෂ්ණත්වය (බන්සන් දැල්ල) තෝරන්න.','ප්‍රතික්‍රියාව අරඹා වායු සිරින්ජරය පිරෙන වේගය මැන බලන්න.']},
+  {id:'g10_19_1',g:'10',u:'10 ශ්‍රේණිය • 19. ධාරා විද්‍යුතය',t:'19.1 ඕම්ගේ නියමය සත්‍යාපනය (V = IR)',eng:'elec',cfg:{mode:'ohm'},steps:['ප්‍රතිරෝධය (R) නියතව තබා වෝල්ටීයතාව (V) වෙනස් කරමින් දත්ත සටහන් කරන්න.','V එදිරිව I ප්‍රස්තාරයේ අනුක්‍රමණය මගින් ප්‍රතිරෝධය සොයන්න.']},
+
+  {id:'g11_1_1',g:'11',u:'11 ශ්‍රේණිය • 1. ජීවී පටක',t:'1.1 ශාක හා සත්ත්ව පටක අන්වීක්ෂයෙන් නිරීක්ෂණය',eng:'scope',cfg:{slides:['paren','collen','scleren','blood','muscle']},steps:['මෘදුස්ථර, ස්ථූලකෝණාස්ථර, දෘඪස්ථර, රුධිර හෝ පේශී පටක ස්ලයිඩය තෝරන්න.','අන්වීක්ෂයේ විශාලනය හා Focus Knob සකසා පටක ලක්ෂණ හඳුනාගන්න.']},
+  {id:'g11_2_1',g:'11',u:'11 ශ්‍රේණිය • 2. ප්‍රභාසංස්ලේෂණය',t:'2.1 පත්‍රයක පිෂ්ඨය සෑදී ඇති බව පරීක්ෂාව (ජල තාපකය)',eng:'chem',cfg:{mode:'photo',variant:'normal'},steps:['දැල්ල ON කර පත්‍රය නටන ජලයේ තම්බන්න.','දැල්ල OFF කර ඇල්කොහොල් නළය ජල තාපකයේ තබා හරිතප්‍රද ඉවත් කරන්න.','උණු ජලයෙන් සෝදා පිඟන් ගඩොල මත තබා අයඩීන් බිංදු දමන්න.']},
+  {id:'g11_2_2',g:'11',u:'11 ශ්‍රේණිය • 2. ප්‍රභාසංස්ලේෂණය',t:'2.2 ප්‍රභාසංස්ලේෂණයට හිරු එළිය අවශ්‍ය බව (කළු කඩදාසි)',eng:'chem',cfg:{mode:'photo',variant:'blackpaper'},steps:['පිෂ්ඨහරණය කළ පත්‍රයක කොටසක් කළු කඩදාසියකින් වසා හිරු එළියේ තබන්න.','ජල තාපකයෙන් ඇල්කොහොල් තම්බා අයඩීන් දමන්න (ආවරණය කළ කොටස දුඹුරු වේ).']},
+  {id:'g11_2_3',g:'11',u:'11 ශ්‍රේණිය • 2. ප්‍රභාසංස්ලේෂණය',t:'2.3 ප්‍රභාසංස්ලේෂණයට CO₂ අවශ්‍ය බව (KOH පරීක්ෂාව)',eng:'chem',cfg:{mode:'photo',variant:'koh'},steps:['පත්‍රයෙන් අඩක් KOH (CO₂ අවශෝෂක) ප්ලාස්කුව තුළ රඳවා හිරු එළියේ තබන්න.','ඇල්කොහොල් වල තම්බා අයඩීන් දැමූ විට KOH තුළ තිබූ කොටස පිෂ්ඨය නොසාදයි.']},
+  {id:'g11_2_4',g:'11',u:'11 ශ්‍රේණිය • 2. ප්‍රභාසංස්ලේෂණය',t:'2.4 ප්‍රභාසංස්ලේෂණයේදී O₂ පිටවන බව (හයිඩ්‍රිල්ලා)',eng:'chem',cfg:{mode:'hydrilla'},steps:['හයිඩ්‍රිල්ලා ශාකය පුනීලය යට තබා ලාම්පුවේ ආලෝක තීව්‍රතාව වෙනස් කරන්න.','වායු බුබුළු පිටවන වේගය බලා එක්රැස් වූ වායුව පුලිඟු ඉරටුවෙන් පරීක්ෂා කරන්න.']},
+  {id:'g11_3_1',g:'11',u:'11 ශ්‍රේණිය • 3. මිශ්‍රණ',t:'3.1 වැලි + ලුණු මිශ්‍රණය වෙන් කිරීම (පෙරීම හා වාෂ්පීකරණය)',eng:'chem',cfg:{mode:'mix_evap'},steps:['වැලි+ලුණු ජලයේ දියකර පෙරහන් පුනීලයෙන් පෙරා වැලි වෙන් කරන්න.','පෙරණය බන්සන් දැල්ලෙන් රත් කර ජලය වාෂ්ප කර ලුණු ස්ඵටික ලබා ගන්න.']},
+  {id:'g11_3_2',g:'11',u:'11 ශ්‍රේණිය • 3. මිශ්‍රණ',t:'3.2 සරල ආසවනය හා කඩදාසි වර්ණලේඛ ශිල්පය',eng:'chem',cfg:{mode:'distill'},steps:['ආසවනය: තීන්ත/ලුණු ජලය රත් කර ලීබිග් කන්ඩෙන්සරයෙන් පිරිසිදු ජලය ලබා ගන්න.','වර්ණලේඛ ශිල්පය: තීන්ත තිත තැබූ පෙරහන් කඩදාසිය ජලයේ ගිල්වා වර්ණ වෙන්වීම බලන්න.']},
+  {id:'g11_3_3',g:'11',u:'11 ශ්‍රේණිය • 3. මිශ්‍රණ',t:'3.3 ප්‍රාමාණික ද්‍රාවණයක් පිළියෙල කිරීම (1 mol dm⁻³ NaCl)',eng:'chem',cfg:{mode:'stdsol'},steps:['ඉලෙක්ට්‍රොනික තරාදියෙන් NaCl කිරා බීකරයක දිය කරන්න.','ප්‍රමාණික ප්ලාස්කුවට වත් කර Dropper මගින් සලකුණ තෙක් ආස්‍රැත ජලය එක් කරන්න.']},
+  {id:'g11_4_1',g:'11',u:'11 ශ්‍රේණිය • 4. තරංග හා ඒවායේ යෙදීම්',t:'4.1 තීර්යක් හා අන්වායාම තරංග (v = fλ)',eng:'wave',cfg:{mode:'wave'},steps:['තීර්යක් හෝ අන්වායාම තරංගය තෝරා සංඛ්‍යාතය (f) වෙනස් කරන්න.','තරංග චලනය හා අංශු කම්පන දිශාව නිරීක්ෂණය කරන්න.']},
+  {id:'g11_4_2',g:'11',u:'11 ශ්‍රේණිය • 4. තරංග හා ඒවායේ යෙදීම්',t:'4.2 ධ්වනි ලාක්ෂණික (තාරතාව හා සැර)',eng:'wave',cfg:{mode:'sound'},steps:['සංඛ්‍යාතය (තාරතාව) සහ විස්තාරය (සැර) වෙනස් කර දෝලනේක්ෂ තරංගය බලන්න.','නාද බොත්තම ඔබා ශබ්දයේ වෙනසට සවන් දෙන්න.']},
+  {id:'g11_5_1',g:'11',u:'11 ශ්‍රේණිය • 5. ප්‍රකාශ විද්‍යාව',t:'5.1 ආලෝක පරාවර්තන නියම (තල දර්පණය)',eng:'optics',cfg:{mode:'mirror'},steps:['කිරණ පෙට්ටිය කරකවා පතන කෝණය (i) වෙනස් කරන්න.','පරාවර්තන කෝණය r = i බව සත්‍යාපනය කරන්න.']},
+  {id:'g11_5_2',g:'11',u:'11 ශ්‍රේණිය • 5. ප්‍රකාශ විද්‍යාව',t:'5.2 වීදුරු ප්‍රිස්මයේ වර්තනය හා පූර්ණ අභ්‍යන්තර පරාවර්තනය',eng:'optics',cfg:{mode:'tir'},steps:['අර්ධ වෘත්තාකාර වීදුරු කුට්ටිය තුළට ආලෝක කිරණය යොමු කරන්න.','අවධි කෝණය (42°) ඉක්මවූ විට පූර්ණ අභ්‍යන්තර පරාවර්තනය සිදුවන ආකාරය බලන්න.']},
+  {id:'g11_5_3',g:'11',u:'11 ශ්‍රේණිය • 5. ප්‍රකාශ විද්‍යාව',t:'5.3 උත්තල කාචයක නාභි දුර (f = 12 cm) හා ප්‍රතිබිම්බ සෑදීම',eng:'optics',cfg:{mode:'lens'},steps:['ඉටිපන්දමේ දුර (u) වෙනස් කර තිරය (v) එහා මෙහා කරන්න.','තිරය මත තියුණු යටිකුරු දැල්ල නාභිගත වන ස්ථානය සොයන්න.']},
+  {id:'g11_6_1',g:'11',u:'11 ශ්‍රේණිය • 6. මානව දේහ ක්‍රියාවලි',t:'6.1 ඇමයිලේස් එන්සයිමය පිෂ්ඨය මත ක්‍රියා කිරීම',eng:'chem',cfg:{mode:'amylase'},steps:['පිෂ්ඨයට ඛේට ඇමයිලේස් (හෝ තැම්බූ ඇමයිලේස්) දමා මිශ්‍ර කරන්න.','විනාඩි 2න් 2ට බිංදු ගෙන අයඩීන් සමඟ පිෂ්ඨය ජීර්ණය වන අයුරු බලන්න.']},
+  {id:'g11_7_1',g:'11',u:'11 ශ්‍රේණිය • 7. අම්ල, භෂ්ම හා ලවණ',t:'7.1 දර්ශක සහ pH කඩදාසි මගින් pH අගය සෙවීම',eng:'chem',cfg:{mode:'acid'},steps:['ද්‍රාවණය තෝරා නිල්/රතු ලිට්මස් සහ pH කඩදාසිය ගිල්වා බලන්න.','ෆීනෝල්ප්තැලීන් හෝ මෙතිල් ඔරේන්ජ් බිංදු දමා බීකරය සොලවන්න.']},
+  {id:'g11_7_2',g:'11',u:'11 ශ්‍රේණිය • 7. අම්ල, භෂ්ම හා ලවණ',t:'7.2 අම්ල-භෂ්ම උදාසීනීකරණ අනුමාපනය (Titration)',eng:'chem',cfg:{mode:'titration'},steps:['කේතු ප්ලාස්කුවට NaOH + ෆීනෝල්ප්තැලීන් දමා රෝස පැහැ ගන්වන්න.','බියුරෙට්ටුවෙන් HCl බිංදුවෙන් බිංදුව දමා සොලවමින් අවර්ණ වන අන්ත ලක්ෂ්‍යය (20 ml) සොයන්න.']},
+  {id:'g11_8_1',g:'11',u:'11 ශ්‍රේණිය • 8. රසායනික ප්‍රතික්‍රියා ආශ්‍රිත තාප විපර්යාස',t:'8.1 තාපදායක හා තාප අවශෝෂක ප්‍රතික්‍රියා (කැලරිමීටරය)',eng:'chem',cfg:{mode:'heat_rxn'},steps:['HCl + NaOH (තාපදායක) හෝ යූරියා + ජලය (තාප අවශෝෂක) තෝරා මිශ්‍ර කර කලතන්න.','උෂ්ණත්වමානයේ ΔT වෙනස්වීම නිරීක්ෂණය කරන්න.']},
+  {id:'g11_9_1',g:'11',u:'11 ශ්‍රේණිය • 9. තාපය',t:'9.1 තාපජ ප්‍රසාරණය (බෝලය හා මුදුව) සහ අයිස් තාපන වක්‍රය',eng:'hydro',cfg:{mode:'heat'},steps:['බෝලය හා මුදුව: පිත්තල බෝලය දැල්ලෙන් රත් කර මුදුව තුළින් යැවීමට උත්සාහ කරන්න.','අයිස් රත් කිරීම: -5°C අයිස් රත් කර 0°C හා 100°C ගුප්ත තාප තිරස් කොටස් ප්‍රස්තාරයෙන් බලන්න.']},
+  {id:'g11_11_1',g:'11',u:'11 ශ්‍රේණිය • 11. ඉලෙක්ට්‍රොනික විද්‍යාව',t:'11.1 p-n සන්ධි ඩයෝඩය හා AC→DC සෘජුකරණය',eng:'elec',cfg:{mode:'diode'},steps:['ඩයෝඩය පෙර නැඹුරු (Forward) හා පසු නැඹුරු (Reverse) කර බුබුල බලන්න.','AC සෘජුකරණ ප්‍රකාරය (අර්ධ තරංග / පූර්ණ තරංග) දෝලනේක්ෂයෙන් බලන්න.']},
+  {id:'g11_12_1',g:'11',u:'11 ශ්‍රේණිය • 12. විද්‍යුත් රසායනය',t:'12.1 විද්‍යුත් විච්ඡේදනය හා විද්‍යුත් ලෝහාලේපනය',eng:'chem',cfg:{mode:'electrolysis'},steps:['ආම්ලික ජලය (H₂:O₂ = 2:1) හෝ CuSO₄ තුළ යකඩ හැන්ද තඹ ආලේපනය තෝරන්න.','ස්විචය ON කර ඉලෙක්ට්‍රෝඩ වල සිදුවන වෙනස්කම් නිරීක්ෂණය කරන්න.']},
+  {id:'g11_13_1',g:'11',u:'11 ශ්‍රේණිය • 13. විද්‍යුත් චුම්භකත්වය',t:'13.1 විද්‍යුත් චුම්භක ප්‍රේරණය (චුම්භකය හා දඟරය)',eng:'elec',cfg:{mode:'induction'},steps:['දණ්ඩ චුම්භකය දඟරය තුළට ඇතුළු කර හා ඉවතට ගෙන යන්න.','චලන වේගය හා ධ්‍රැව මාරු කර ගැල්වනෝමීටර කටුව උත්ක්‍රමණය වන දිශාව බලන්න.']}
+];
+
+let curFilter='all', curAct=ACTS[0], activeTimers=[], activeRaf=null;
+function stopLoops(){activeTimers.forEach(t=>clearInterval(t));activeTimers=[];if(activeRaf){cancelAnimationFrame(activeRaf);activeRaf=null;}}
+function addInt(fn,ms){const id=setInterval(fn,ms);activeTimers.push(id);return id;}
+function warnMsg(ob,txt){ob.className='obs-box obs-warn';ob.innerHTML='⚠️ '+txt;}
+
+function setFilter(f,btn){curFilter=f;document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderList();}
+function renderList(){
+  const q=document.getElementById('searchInp').value.toLowerCase(), list=document.getElementById('actList');
+  list.innerHTML='';
+  ACTS.filter(a=>(curFilter==='all'||a.g===curFilter)&&(a.t.toLowerCase().includes(q)||a.u.toLowerCase().includes(q))).forEach(a=>{
+    const el=document.createElement('div');
+    el.className='act-item'+(a.id===curAct.id?' active':'');
+    el.innerHTML=`<span class="act-meta">${a.u}</span>${a.t}`;
+    el.onclick=()=>loadActivity(a.id);
+    list.appendChild(el);
+  });
+}
+
+function loadActivity(id){
+  stopLoops();
+  curAct=ACTS.find(a=>a.id===id)||ACTS[0];
+  renderList();
+  document.getElementById('actTitle').innerText=curAct.t;
+  document.getElementById('actUnit').innerText=curAct.u;
+  document.getElementById('stepsBox').innerHTML='<b>පියවර:</b><ol>'+curAct.steps.map(s=>`<li>${s}</li>`).join('')+'</ol>';
+  const st=document.getElementById('simStage'), ct=document.getElementById('simControls'), ob=document.getElementById('obsBox');
+  st.innerHTML=''; ct.innerHTML=''; ob.className='obs-box'; ob.innerText='ඉහත පියවර අනුව පරීක්ෂණය ආරම්භ කරන්න.';
+  if(curAct.eng==='chem') initChem(curAct.cfg,st,ct,ob);
+  else if(curAct.eng==='scope') initScope(curAct.cfg,st,ct,ob);
+  else if(curAct.eng==='phys') initPhys(curAct.cfg,st,ct,ob);
+  else if(curAct.eng==='hydro') initHydro(curAct.cfg,st,ct,ob);
+  else if(curAct.eng==='wave') initWave(curAct.cfg,st,ct,ob);
+  else if(curAct.eng==='optics') initOptics(curAct.cfg,st,ct,ob);
+  else if(curAct.eng==='elec') initElec(curAct.cfg,st,ct,ob);
+}
+
+// ================= ENGINE 1: WET CHEMISTRY & BIOLOGY =================
+function initChem(cfg,st,ct,ob){
+  if(cfg.mode==='food'){
+    let S={has:false,regs:[],shook:false,on:false,yel:false,hold:false,temp:28};
+    st.innerHTML=`<div id="cHud" class="hud">🌡️ 28°C</div>
+      <div id="cDrop" class="drop-anim"></div>
+      <div id="cAsm" class="tube-asm"><div class="clamp"></div>
+        <div id="cSteam" class="steam"><div class="swisp" style="left:4px"></div><div class="swisp" style="left:16px;animation-delay:.4s"></div></div>
+        <div id="cTube" class="tube"><div id="cLiq" class="liq"><div id="cTop" class="top-band"></div></div></div>
+      </div>
+      <div class="burner"><div id="cFlm" class="flm"><div class="flm-o"></div><div class="flm-i"></div></div><div class="b-stem"></div><div class="b-base"></div></div>
+      <div class="bench"></div>`;
+    const sampleMap={starch:['පිෂ්ඨ ද්‍රාවණය','#f1f5f9'],glucose:['ග්ලූකෝස් ද්‍රාවණය','#e0f2fe'],protein:['බිත්තර සුදු මදය','#fef9c3'],lipid:['පොල් තෙල් + ජලය','#fde04788']};
+    const [sName,sCol]=sampleMap[cfg.sample];
+    const regOpts=cfg.reagent==='biuret'
+      ?`<option value="naoh">NaOH ද්‍රාවණය</option><option value="cuso4">CuSO₄ ද්‍රාවණය</option>`
+      :`<option value="${cfg.reagent}">${cfg.reagent.toUpperCase()} ප්‍රතිකාරකය</option><option value="water">ආස්‍රැත ජලය (පාලක)</option>`;
+    ct.innerHTML=`
+      <div class="row"><button class="btn" onclick="cPour()">🫗 ${sName} දමන්න</button></div>
+      <div class="row"><select id="cReg">${regOpts}</select><button class="btn btn-p" onclick="cDrop()">💧 බිංදු දමන්න</button></div>
+      <div class="row"><button class="btn" onclick="cShake()">🤝 නළය සොලවන්න</button><button id="cBBtn" class="btn btn-w" onclick="cBurn()">🔥 දැල්ල: OFF</button></div>
+      <div class="row"><button id="cFBtn" class="btn" onclick="cAir()">💨 නිල් දැල්ල</button><button id="cHBtn" class="btn btn-g" onclick="cHold()">🔧 අඬුවෙන් දැල්ලට අල්ලන්න</button></div>
+      <button class="btn btn-r" onclick="loadActivity('${curAct.id}')">🔄 නැවත සකසන්න</button>`;
+    window.cPour=()=>{S.has=true;const l=document.getElementById('cLiq');l.style.height='45%';l.style.background=sCol;sfx('drop');ob.className='obs-box';ob.innerText=`${sName} නළයට දැමුවා. දැන් ප්‍රතිකාරක බිංදු දමන්න.`;};
+    window.cDrop=()=>{
+      if(!S.has){warnMsg(ob,'පළමුව <b>"🫗 '+sName+' දමන්න"</b> ඔබන්න!');return;}
+      const r=document.getElementById('cReg').value; if(!S.regs.includes(r))S.regs.push(r);
+      const dc={iodine:'#92400e',benedict:'#3b82f6',naoh:'#e2e8f0',cuso4:'#0284c7',sudan:'#ef4444',water:'#bae6fd'};
+      const d=document.getElementById('cDrop'); d.style.background=dc[r]; d.classList.remove('go'); void d.offsetWidth; d.classList.add('go'); sfx('drop');
+      setTimeout(()=>{if(document.getElementById('cLiq')){document.getElementById('cLiq').style.height='58%'; evalFood();}},500);
+    };
+    window.cShake=()=>{
+      if(!S.has){warnMsg(ob,'සොලවන්න පෙර සාම්පලය නළයට දමන්න!');return;}
+      const a=document.getElementById('cAsm'),l=document.getElementById('cLiq');
+      a.classList.remove('shaking');l.classList.remove('slosh');void a.offsetWidth;a.classList.add('shaking');l.classList.add('slosh');sfx('shake');S.shook=true;
+      setTimeout(()=>{if(a){a.classList.remove('shaking');l.classList.remove('slosh');evalFood();}},850);
+    };
+    window.cBurn=()=>{S.on=!S.on;document.getElementById('cFlm').classList.toggle('on',S.on);document.getElementById('cBBtn').innerText=S.on?'🔥 දැල්ල: ON':'🔥 දැල්ල: OFF';if(S.on&&!S.hold)ob.innerHTML='🔥 දැල්ල දැල්වුණි! දැන් <b>"🔧 අඬුවෙන් දැල්ලට අල්ලන්න"</b> ඔබන්න.';};
+    window.cAir=()=>{S.yel=!S.yel;document.getElementById('cFlm').classList.toggle('yel',S.yel);document.getElementById('cFBtn').innerText=S.yel?'💨 කහ දැල්ල':'💨 නිල් දැල්ල';};
+    window.cHold=()=>{if(!S.has){warnMsg(ob,'හිස් නළය රත් කළ නොහැක! පළමුව සාම්පලය දමන්න.');return;}S.hold=!S.hold;document.getElementById('cAsm').classList.toggle('over-flame',S.hold);document.getElementById('cHBtn').innerText=S.hold?'🔧 ඉවතට ගන්න':'🔧 දැල්ලට අල්ලන්න';if(S.hold&&!S.on)warnMsg(ob,'දැන් <b>"🔥 දැල්ල: OFF"</b> බොත්තම ඔබා ගින්දර ON කරන්න!');};
+    function evalFood(){
+      ob.className='obs-box'; const l=document.getElementById('cLiq'), t=document.getElementById('cTop');
+      if(S.regs.includes('iodine')){
+        l.style.background='#1e1b4b';ob.innerHTML='✅ <b>තද නිල්/කළු</b> පැහැයට හැරුණි! පිෂ්ඨය අඩංගුයි.';
+      }else if(S.regs.includes('benedict')){
+        if(S.temp<65){l.style.background='#3b82f6';ob.innerHTML='බෙනඩික්ට් මිශ්‍ර කළා. දැන් <b>දැල්ල ON කර අඬුවෙන් දැල්ලට අල්ලා රත් කරන්න!</b>';}
+      }else if(S.regs.includes('naoh')&&S.regs.includes('cuso4')){
+        if(S.shook){l.style.background='#7e22ce';ob.innerHTML='✅ <b>දම් (Purple)</b> පැහැය ලැබුණි! ප්‍රෝටීන් අඩංගුයි.';}
+        else{l.style.background='#38bdf8';ob.innerText='දැන් නළය හොඳින් සොලවන්න!';}
+      }else if(S.regs.includes('naoh')){ob.innerText='NaOH දැමුවා. දැන් CuSO₄ බිංදු දමන්න.';}
+      else if(S.regs.includes('cuso4')){ob.innerText='CuSO₄ දැමුවා. Biuret පරීක්ෂාවට NaOH ද අවශ්‍යයි!';}
+      else if(S.regs.includes('sudan')){
+        if(S.shook){l.style.background='#bae6fd44';t.style.background='#ef4444';ob.innerHTML='✅ ඉහළින් <b>රතු තෙල් ස්තරයක්</b> පාවේ! ලිපිඩ අඩංගුයි.';}
+        else{l.style.background='#fca5a5';ob.innerText='තෙල් ස්තරය වෙන්වීමට නළය හොඳින් සොලවන්න!';}
+      }else if(S.regs.includes('water')){
+        ob.innerText='ආස්‍රැත ජලය (පාලක පරීක්ෂාව) දැමූ විට කිසිදු වර්ණ විපර්යාසයක් සිදු නොවේ.';
+      }
+    }
+    addInt(()=>{
+      const h=S.on&&S.hold;
+      if(h&&S.temp<100)S.temp=Math.min(100,S.temp+(S.yel?4:7));
+      else if(!h&&S.temp>28)S.temp=Math.max(28,S.temp-3);
+      document.getElementById('cHud').innerText=`🌡️ ${S.temp}°C`;
+      const tb=document.getElementById('cTube'), sm=document.getElementById('cSteam');
+      if(h&&S.temp>=85){sm.classList.add('on');if(tb.querySelectorAll('.bub').length<6){for(let i=0;i<6;i++){const b=document.createElement('div');b.className='bub';b.style.left=(10+Math.random()*40)+'px';tb.appendChild(b);}}}
+      else{sm.classList.remove('on');tb.querySelectorAll('.bub').forEach(b=>b.remove());}
+      if(S.regs.includes('benedict')&&cfg.sample==='glucose'){
+        const l=document.getElementById('cLiq');
+        if(S.temp>=96){l.style.background='#b91c1c';ob.className='obs-box';ob.innerHTML='✅ <b>100°C! ගඩොල් රතු (Brick Red)</b> අවක්ෂේපය සෑදේ → ග්ලූකෝස් අඩංගුයි!';}
+        else if(S.temp>=80){l.style.background='#eab308';ob.className='obs-box';ob.innerHTML='🔥 ද්‍රාවණය <b>කහ/තැඹිලි</b> පැහැ වෙමින් පවතී...';}
+        else if(S.temp>=65){l.style.background='#16a34a';ob.className='obs-box';ob.innerHTML='🔥 ද්‍රාවණය <b>කොළ</b> පැහැයට හැරේ...';}
+      }
+    },320);
+  }
+  else if(cfg.mode==='photo'){
+    let P={on:false,temp:28,step:0,wait1:false};
+    st.innerHTML=`<div id="pHud" class="hud">🌡️ 28°C</div>
+      <div style="display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;justify-content:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div id="pBk" class="beaker" style="width:110px;height:120px;">
+            <div id="pAlc" style="position:absolute;top:-85px;left:50%;transform:translateX(-50%);width:40px;height:88px;border:2.5px solid #e2e8f0;border-radius:0 0 18px 18px;transition:.6s;overflow:hidden;z-index:4;"><div id="pAlcL" style="position:absolute;bottom:0;left:0;right:0;height:68%;background:rgba(226,232,240,.4);transition:1s;"></div></div>
+            <div class="liq" style="height:75%;background:rgba(56,189,248,.35)"></div>
+            <svg id="pLeaf1" viewBox="0 0 160 110" style="width:76px;position:absolute;bottom:15px;left:15px;transition:.5s;"><path id="pLP1" d="M15,60 Q70,5 145,55 Q70,105 15,60 Z" fill="#16a34a" stroke="#14532d" stroke-width="4"/></svg>
+          </div>
+          <div style="width:120px;height:5px;background:#64748b;"></div>
+          <div class="burner"><div id="pFlm" class="flm"><div class="flm-o"></div><div class="flm-i"></div></div><div class="b-stem" style="height:28px"></div><div class="b-base"></div></div>
+        </div>
+        <div style="width:130px;height:95px;background:#f8fafc;border:3px solid #94a3b8;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#334155;font-size:.72rem;font-weight:700;">
+          <span>සුදු පිඟන් ගඩොල</span>
+          <svg id="pLeaf2" viewBox="0 0 160 110" style="width:94px;opacity:0;transition:.5s;">
+            <defs><clipPath id="leafClip"><path d="M15,60 Q70,5 145,55 Q70,105 15,60 Z"/></clipPath></defs>
+            <path id="pLP2" d="M15,60 Q70,5 145,55 Q70,105 15,60 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+            <rect id="pMask" x="62" y="0" width="30" height="110" fill="#0f172a" clip-path="url(#leafClip)" opacity="0"/>
+          </svg>
+        </div>
+      </div><div class="bench"></div>`;
+    if(cfg.variant==='blackpaper'){document.getElementById('pMask').setAttribute('opacity','0.85');}
+    ct.innerHTML=`
+      <div class="row"><button id="pBBtn" class="btn btn-w" onclick="pBurn()">🔥 දැල්ල: OFF</button><button class="btn" onclick="pDo(1)">1. නටන ජලයේ තැම්බීම</button></div>
+      <button class="btn btn-p" onclick="pDo(2)">2. ඇල්කොහොල් නළය ජල තාපකයට දමන්න</button>
+      <div class="row"><button class="btn" onclick="pDo(3)">3. සෝදා ගඩොල මත තබන්න</button><button class="btn btn-g" onclick="pDo(4)">4. 💧 අයඩීන් දමන්න</button></div>
+      <button class="btn btn-r" onclick="loadActivity('${curAct.id}')">🔄 නැවත සකසන්න</button>`;
+    window.pBurn=()=>{P.on=!P.on;document.getElementById('pFlm').classList.toggle('on',P.on);document.getElementById('pBBtn').innerText=P.on?'🔥 දැල්ල: ON':'🔥 දැල්ල: OFF';};
+    addInt(()=>{
+      if(P.on&&P.temp<100)P.temp=Math.min(100,P.temp+10);else if(!P.on&&P.temp>28)P.temp=Math.max(28,P.temp-2);
+      document.getElementById('pHud').innerText=`🌡️ ${P.temp}°C`;
+      const bk=document.getElementById('pBk');
+      if(P.on&&P.temp>=90){
+        if(bk.querySelectorAll('.bub').length<7){for(let i=0;i<7;i++){const b=document.createElement('div');b.className='bub';b.style.left=(12+Math.random()*80)+'px';bk.appendChild(b);}}
+        if(P.wait1&&P.step===0){P.wait1=false;pDo(1);}
+      }
+      else bk.querySelectorAll('.bub').forEach(b=>b.remove());
+    },300);
+    window.pDo=(n)=>{
+      ob.className='obs-box';
+      if(n===1){
+        if(!P.on){warnMsg(ob,'පළමුව <b>"🔥 දැල්ල: OFF"</b> බොත්තම ඔබා ගින්දර ON කරන්න!');return;}
+        if(P.temp<90){P.wait1=true;ob.innerHTML='🔥 ජලය උතුරන තුරු (90°C+) රත් වෙමින් පවතී... (තත්පර කිහිපයක් ඉන්න)';return;}
+        P.step=1;document.getElementById('pLP1').setAttribute('fill','#15803d');ob.innerHTML='✅ ජලයේ තැම්බුණි. දැන් පියවර 2 සඳහා <b>දැල්ල OFF කරන්න!</b>';
+      }
+      else if(n===2){
+        if(P.step<1){warnMsg(ob,'පළමුව පියවර 1 (නටන ජලයේ තැම්බීම) සිදු කරන්න!');return;}
+        if(P.on){warnMsg(ob,'🔥 ඇල්කොහොල් ගිනි ගන්නා නිසා පළමුව <b>දැල්ල OFF කරන්න</b>!');return;}
+        P.step=2;document.getElementById('pLeaf1').style.opacity='0';document.getElementById('pAlc').style.top='16px';
+        setTimeout(()=>{if(document.getElementById('pAlcL')){document.getElementById('pAlcL').style.background='rgba(22,163,74,.7)';ob.innerText='✅ හරිතප්‍රද ඉවත් වී පත්‍රය අවර්ණ විය! දැන් පියවර 3 ඔබන්න.';}},600);
+      }
+      else if(n===3){
+        if(P.step<2){warnMsg(ob,'පළමුව පියවර 2 සිදු කරන්න!');return;}
+        P.step=3;document.getElementById('pAlc').style.top='-85px';document.getElementById('pMask').setAttribute('opacity','0');document.getElementById('pLeaf2').style.opacity='1';ob.innerText='✅ උණු ජලයෙන් සෝදා පිඟන් ගඩොල මත තැබුවා. දැන් අයඩීන් දමන්න!';
+      }
+      else if(n===4){
+        if(P.step<3){warnMsg(ob,'පළමුව පියවර 3 සිදු කරන්න!');return;}
+        sfx('drop');
+        if(cfg.variant==='normal'){document.getElementById('pLP2').setAttribute('fill','#1e1b4b');ob.innerHTML='✅ මුළු පත්‍රයම <b>තද නිල්/කළු</b> පැහැ විය → පිෂ්ඨය සෑදී ඇත!';}
+        else if(cfg.variant==='blackpaper'){document.getElementById('pLP2').setAttribute('fill','#1e1b4b');document.getElementById('pMask').setAttribute('fill','#b45309');document.getElementById('pMask').setAttribute('opacity','1');ob.innerHTML='✅ ආවරණය නොකළ කොටස <b>තද නිල්</b> වී, කළු කඩදාසි වැසූ කොටස <b>දුඹුරු</b> විය → හිරු එළිය අවශ්‍යයි!';}
+        else{document.getElementById('pLP2').setAttribute('fill','#1e1b4b');document.getElementById('pMask').setAttribute('x','80');document.getElementById('pMask').setAttribute('width','80');document.getElementById('pMask').setAttribute('fill','#b45309');document.getElementById('pMask').setAttribute('opacity','1');ob.innerHTML='✅ KOH ප්ලාස්කුව තුළ තිබූ කොටස (CO₂ නොමැති) <b>දුඹුරු</b> විය → CO₂ අවශ්‍යයි!';}
+      }
+    };
+  }
+  else if(cfg.mode==='hydrilla'){
+    let H={dist:50,gas:0};
+    st.innerHTML=`<div id="hHud" class="hud">☀️ ආලෝකය: 50%</div>
+      <div style="display:flex;gap:28px;align-items:center;">
+        <div id="hLamp" style="width:42px;height:42px;border-radius:50%;background:#fde047;box-shadow:0 0 28px #facc15;"></div>
+        <div id="hBk" class="beaker" style="width:130px;height:160px;">
+          <div class="liq" style="height:82%;background:rgba(56,189,248,.3)"></div>
+          <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:26px;height:75px;border:2px solid #cbd5e1;border-radius:12px 12px 0 0;overflow:hidden;">
+            <div id="hO2" style="position:absolute;top:0;left:0;right:0;height:10%;background:rgba(241,245,249,.2);transition:.4s;"></div>
+          </div>
+          <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#22c55e;font-weight:900;font-size:1.4rem;">🌿</div>
+        </div>
+      </div><div class="bench"></div>`;
+    ct.innerHTML=`<label class="slbl">ලාම්පුවේ ආලෝක තීව්‍රතාව: <span id="hLbl">50</span>%</label>
+      <input type="range" min="0" max="100" value="50" oninput="window.hSet(this.value)">
+      <button class="btn btn-w" onclick="hTest()">🔥 පුලිඟු ඉරටුවෙන් වායුව පරීක්ෂා කරන්න</button>`;
+    window.hSet=(v)=>{H.dist=+v;document.getElementById('hLbl').innerText=v;document.getElementById('hHud').innerText=`☀️ ආලෝකය: ${v}%`;document.getElementById('hLamp').style.boxShadow=`0 0 ${v/1.8}px #facc15`;};
+    addInt(()=>{
+      const bk=document.getElementById('hBk');bk.querySelectorAll('.bub').forEach(b=>b.remove());
+      const cnt=Math.floor(H.dist/12);
+      for(let i=0;i<cnt;i++){const b=document.createElement('div');b.className='bub';b.style.left='62px';b.style.animationDelay=(i*.15)+'s';bk.appendChild(b);}
+      if(H.dist>10&&H.gas<75){H.gas=Math.min(75,H.gas+H.dist/35);document.getElementById('hO2').style.height=H.gas+'%';}
+    },600);
+    window.hTest=()=>{if(H.gas<25){warnMsg(ob,'වායුව තවම ප්‍රමාණවත්ව එකතු වී නැත! ආලෝකය වැඩි කර ටිකක් ඉන්න.');return;}sfx('drop');ob.className='obs-box';ob.innerHTML='✅ <b>නිගමනය:</b> පුලිඟු ඉරටුව දීප්තිමත්ව නැවත දැල්වේ! පිටවන්නේ <b>ඔක්සිජන් (O₂)</b> වායුවයි.';};
+  }
+  else if(cfg.mode==='acid'||cfg.mode==='titration'){
+    if(cfg.mode==='acid'){
+      let ind=null;
+      st.innerHTML=`<div id="aDrop" class="drop-anim"></div>
+        <div style="display:flex;gap:18px;margin-bottom:-14px;z-index:6;">
+          <div id="ab" style="width:20px;height:78px;background:#3b82f6;border:1px solid #64748b;transition:.5s;position:relative;overflow:hidden;"><div id="abt" style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#3b82f6;transition:.5s"></div></div>
+          <div id="ar" style="width:20px;height:78px;background:#ef4444;border:1px solid #64748b;transition:.5s;position:relative;overflow:hidden;"><div id="art" style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#ef4444;transition:.5s"></div></div>
+          <div id="ap" style="width:20px;height:78px;background:#fef08a;border:1px solid #64748b;transition:.5s;position:relative;overflow:hidden;"><div id="apt" style="position:absolute;bottom:0;left:0;right:0;height:50%;background:#fef08a;transition:.5s"></div></div>
+        </div>
+        <div id="aBk" class="beaker"><div id="aLq" class="liq" style="height:68%;background:rgba(186,230,253,.35)"></div></div><div class="bench"></div>`;
+      ct.innerHTML=`<select id="aSol" onchange="aReset()"><option value="hcl">HCl (ප්‍රබල අම්ලය - pH 1)</option><option value="lime">දෙහි යුෂ (දුබල අම්ලය - pH 3)</option><option value="water">ආස්‍රැත ජලය (උදාසීන - pH 7)</option><option value="soap">සබන් දියර (දුබල භෂ්මය - pH 9.5)</option><option value="naoh">NaOH (ප්‍රබල භෂ්මය - pH 13.5)</option></select>
+        <div class="row"><button class="btn" onclick="aDip('b')">🔵 නිල් ලිට්මස්</button><button class="btn btn-r" onclick="aDip('r')">🔴 රතු ලිට්මස්</button><button class="btn btn-w" onclick="aDip('p')">🌈 pH කඩදාසිය</button></div>
+        <div class="row"><button class="btn btn-p" onclick="aDropI('ph')">💧 ෆීනෝල්ප්තැලීන්</button><button class="btn btn-w" onclick="aDropI('mo')">💧 මෙතිල් ඔරේන්ජ්</button></div>
+        <div class="row"><button class="btn btn-g" onclick="aSwirl()">🤝 බීකරය සොලවන්න</button><button class="btn btn-r" onclick="aReset()">🔄 Reset</button></div>`;
+      window.aReset=()=>{ind=null;['b','r','p'].forEach(k=>{document.getElementById('a'+k).style.transform='translateY(0)';});document.getElementById('abt').style.background='#3b82f6';document.getElementById('art').style.background='#ef4444';document.getElementById('apt').style.background='#fef08a';document.getElementById('aLq').style.background='rgba(186,230,253,.35)';ob.className='obs-box';ob.innerText='කඩදාසි ගිල්වන්න හෝ දර්ශක බිංදු දමා සොලවන්න.';};
+      window.aDip=(k)=>{ob.className='obs-box';const s=document.getElementById('aSol').value;document.getElementById('a'+k).style.transform='translateY(38px)';sfx('drop');const acid=s==='hcl'||s==='lime',base=s==='soap'||s==='naoh';
+        setTimeout(()=>{
+          if(k==='b'){const c=acid?'#ef4444':'#3b82f6';document.getElementById('abt').style.background=c;ob.innerHTML=acid?'🔵→🔴 නිල් ලිට්මස් <b>රතු</b> විය (අම්ලයකි).':'නිල් ලිට්මස් වර්ණය වෙනස් නොවේ.';}
+          if(k==='r'){const c=base?'#3b82f6':'#ef4444';document.getElementById('art').style.background=c;ob.innerHTML=base?'🔴→🔵 රතු ලිට්මස් <b>නිල්</b> විය (භෂ්මයකි).':'රතු ලිට්මස් වර්ණය වෙනස් නොවේ.';}
+          if(k==='p'){const pm={hcl:['#dc2626','pH ≈ 1 (ප්‍රබල අම්ලය)'],lime:['#f97316','pH ≈ 3 (දුබල අම්ලය)'],water:['#22c55e','pH = 7 (උදාසීන)'],soap:['#3b82f6','pH ≈ 9.5 (දුබල භෂ්මය)'],naoh:['#6d28d9','pH ≈ 13.5 (ප්‍රබල භෂ්මය)']};document.getElementById('apt').style.background=pm[s][0];ob.innerHTML=`🌈 pH කඩදාසි වර්ණ පටිය අනුව: <b>${pm[s][1]}</b>`;}
+        },400);
+      };
+      window.aDropI=(i)=>{ob.className='obs-box';ind=i;const d=document.getElementById('aDrop');d.style.background=i==='ph'?'#e2e8f0':'#f97316';d.classList.remove('go');void d.offsetWidth;d.classList.add('go');sfx('drop');ob.innerText='බිංදු දැමුවා. දැන් බීකරය සොලවන්න!';};
+      window.aSwirl=()=>{const bk=document.getElementById('aBk');bk.classList.remove('shaking');void bk.offsetWidth;bk.classList.add('shaking');sfx('shake');if(!ind){warnMsg(ob,'පළමුව ෆීනෝල්ප්තැලීන් හෝ මෙතිල් ඔරේන්ජ් බිංදු දමන්න!');return;}ob.className='obs-box';const s=document.getElementById('aSol').value,l=document.getElementById('aLq');
+        setTimeout(()=>{
+          if(ind==='ph'){l.style.background=(s==='soap'||s==='naoh')?'rgba(236,72,153,.75)':'rgba(186,230,253,.35)';ob.innerHTML=(s==='soap'||s==='naoh')?'✅ ෆීනෝල්ප්තැලීන් සමඟ <b>රෝස (Pink)</b> විය!':'අවර්ණව පවතී.';}
+          else{l.style.background=(s==='hcl'||s==='lime')?'rgba(225,29,72,.75)':s==='water'?'rgba(245,158,11,.6)':'rgba(250,204,21,.75)';ob.innerHTML=(s==='hcl'||s==='lime')?'✅ මෙතිල් ඔරේන්ජ් <b>රතු</b> විය!':s==='water'?'තැඹිලි/කහ පැහැයෙන් පවතී.':'✅ මෙතිල් ඔරේන්ජ් <b>කහ</b> විය!';}
+        },400);
+      };
+    }else{
+      let vol=0,hasBase=false,shook=false;
+      st.innerHTML=`<div id="tHud" class="hud">බියුරෙට්ටුව: 0.0 ml HCl</div>
+        <div style="width:14px;height:105px;border:2px solid #cbd5e1;border-radius:3px;position:relative;margin-bottom:8px;background:rgba(255,255,255,.06);"><div id="tBur" style="position:absolute;bottom:0;left:0;right:0;height:90%;background:rgba(56,189,248,.4);transition:.3s;"></div></div>
+        <div id="tDrop" class="drop-anim" style="background:#bae6fd"></div>
+        <div id="tFlk" class="flask"><div id="tLiq" class="liq" style="height:0%;background:rgba(236,72,153,.7)"></div></div><div class="bench"></div>`;
+      ct.innerHTML=`<button class="btn btn-p" onclick="tBase()">1. ප්ලාස්කුවට NaOH + ෆීනෝල්ප්තැලීන් දමන්න</button>
+        <div class="row"><button class="btn" onclick="tAdd(5)">🚰 +5 ml HCl</button><button class="btn btn-g" onclick="tAdd(1)">💧 +1 ml බිංදු</button></div>
+        <div class="row"><button class="btn btn-w" onclick="tSwirl()">🤝 ප්ලාස්කුව සොලවන්න</button><button class="btn btn-r" onclick="loadActivity('${curAct.id}')">🔄 Reset</button></div>`;
+      window.tBase=()=>{hasBase=true;ob.className='obs-box';document.getElementById('tLiq').style.height='42%';sfx('drop');ob.innerHTML='ප්ලාස්කුව <b>රෝස පැහැ</b> විය. දැන් බියුරෙට්ටුවෙන් HCl එකතු කර සොලවන්න.';};
+      window.tAdd=(v)=>{if(!hasBase){warnMsg(ob,'පළමුව පියවර 1 (NaOH දැමීම) සිදු කරන්න!');return;}vol=Math.min(30,vol+v);document.getElementById('tHud').innerText=`බියුරෙට්ටුව: ${vol.toFixed(1)} ml HCl`;document.getElementById('tBur').style.height=Math.max(10,90-vol*2.5)+'%';const d=document.getElementById('tDrop');d.classList.remove('go');void d.offsetWidth;d.classList.add('go');sfx('drop');document.getElementById('tLiq').style.height=(42+vol)+'%';shook=false;tEval();};
+      window.tSwirl=()=>{if(!hasBase){warnMsg(ob,'පළමුව පියවර 1 සිදු කරන්න!');return;}const f=document.getElementById('tFlk'),l=document.getElementById('tLiq');f.classList.remove('shaking');l.classList.remove('slosh');void f.offsetWidth;f.classList.add('shaking');l.classList.add('slosh');sfx('shake');shook=true;setTimeout(tEval,450);};
+      function tEval(){ob.className='obs-box';const l=document.getElementById('tLiq');if(vol>=20){if(shook){l.style.background='rgba(186,230,253,.35)';ob.innerHTML=vol===20?'✅ <b>අන්ත ලක්ෂ්‍යය (20.0 ml)!</b> ද්‍රාවණය අවර්ණ විය → සම්පූර්ණයෙන් උදාසීන විය (NaCl + H₂O)!':'⚠️ 20 ml පසුකර වැඩිපුර අම්ලය එකතු වී ඇත (අවර්ණයි).';}else ob.innerText='ද්‍රාවණය මිශ්‍ර වීමට ප්ලාස්කුව සොලවන්න!';}else{l.style.background='rgba(236,72,153,.7)';ob.innerText=`HCl ${vol} ml එකතු කළා. තවම රෝස පැහැය පවතී (තව HCl දමන්න).`;}}
+    }
+  }
+  else if(cfg.mode==='gas'){
+    let gSt=0;
+    st.innerHTML=`<div id="gPop" style="position:absolute;top:15px;font-size:1.7rem;font-weight:900;color:#fde047;transform:scale(0);transition:.2s;z-index:12;">💥 POP!</div>
+      <div style="display:flex;gap:24px;align-items:flex-end;">
+        <div id="gAsm" class="tube-asm"><div id="gTube" class="tube"><div id="gLiq" class="liq" style="height:0%;background:#bae6fd55;"><div id="gSol" class="solid-bed"></div></div></div></div>
+        <div id="gLime" class="beaker" style="width:90px;height:100px;display:none;"><div id="gLimeL" class="liq" style="height:65%;background:rgba(226,232,240,.25)"></div></div>
+      </div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="gRxn" onchange="gRes()"><option value="h2">Zn + තනුක HCl → H₂</option><option value="co2">CaCO₃ + තනුක HCl → CO₂</option><option value="o2">H₂O₂ + MnO₂ → O₂</option></select>
+      <button class="btn" onclick="g1()">1. 🥄 ඝන ද්‍රව්‍යය දමන්න</button>
+      <button class="btn btn-p" onclick="g2()">2. 🫗 අම්ලය / H₂O₂ දමා සොලවන්න</button>
+      <button class="btn btn-w" onclick="g3()">3. 🔥 වායු පරීක්ෂාව කරන්න</button>
+      <button class="btn btn-r" onclick="gRes()">🔄 Reset</button>`;
+    window.gRes=()=>{gSt=0;document.getElementById('gLiq').style.height='0%';document.getElementById('gSol').style.background='transparent';document.getElementById('gPop').style.transform='scale(0)';document.getElementById('gTube').querySelectorAll('.bub').forEach(b=>b.remove());const r=document.getElementById('gRxn').value;document.getElementById('gLime').style.display=r==='co2'?'block':'none';document.getElementById('gLimeL').style.background='rgba(226,232,240,.25)';ob.className='obs-box';ob.innerText='පියවර 1 සිට අරඹන්න.';};
+    window.g1=()=>{gRes();gSt=1;const r=document.getElementById('gRxn').value;document.getElementById('gSol').style.background={h2:'#94a3b8',co2:'#f8fafc',o2:'#1e293b'}[r];sfx('drop');ob.innerText='ඝන ද්‍රව්‍යය නළයට දැමුවා. දැන් පියවර 2 ඔබන්න.';};
+    window.g2=()=>{if(gSt<1){warnMsg(ob,'පළමුව පියවර 1 (ඝන ද්‍රව්‍යය දැමීම) සිදු කරන්න!');return;}ob.className='obs-box';gSt=2;document.getElementById('gLiq').style.height='56%';const a=document.getElementById('gAsm');a.classList.remove('shaking');void a.offsetWidth;a.classList.add('shaking');sfx('shake');const tb=document.getElementById('gTube');for(let i=0;i<10;i++){const b=document.createElement('div');b.className='bub';b.style.left=(10+Math.random()*44)+'px';b.style.animationDelay=(Math.random()*.8)+'s';tb.appendChild(b);}ob.innerText='🫧 වායු බුබුළු පිටවේ! දැන් පියවර 3 ඔබන්න.';};
+    window.g3=()=>{if(gSt<2){warnMsg(ob,'පළමුව පියවර 2 (ප්‍රතික්‍රියාව ආරම්භ කිරීම) සිදු කරන්න!');return;}ob.className='obs-box';const r=document.getElementById('gRxn').value;if(r==='h2'){sfx('pop');document.getElementById('gPop').style.transform='scale(1.25)';ob.innerHTML='✅ දැල්වෙන ඉරටුව <b>"POP"</b> හඬින් දැවේ → <b>H₂ වායුවයි</b>!';}else if(r==='co2'){document.getElementById('gLimeL').style.background='rgba(241,245,249,.92)';sfx('drop');ob.innerHTML='✅ හුනු දියර <b>කිරි පැහැ</b> විය → <b>CO₂ වායුවයි</b>!';}else{sfx('drop');ob.innerHTML='✅ පුලිඟු ඉරටුව <b>දීප්තිමත්ව නැවත දැල්වේ</b> → <b>O₂ වායුවයි</b>!';}};
+    gRes();
+  }
+  else if(cfg.mode==='metal'){
+    st.innerHTML=`<div id="mAsm" class="tube-asm"><div id="mTube" class="tube"><div id="mLiq" class="liq" style="height:56%;background:rgba(56,189,248,.65)"><div id="mStrip" style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:14px;height:68px;background:#cbd5e1;border-radius:3px;transition:.8s;opacity:0;"></div></div></div></div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="mSol"><option value="cuso4">CuSO₄ ද්‍රාවණය (නිල් පැහැති)</option><option value="hcl">තනුක HCl අම්ලය</option></select>
+      <select id="mMet"><option value="Mg">මැග්නීසියම් (Mg)</option><option value="Zn">සින්ක් (Zn)</option><option value="Fe">යකඩ (Fe)</option><option value="Cu">තඹ (Cu)</option></select>
+      <div class="row"><button class="btn btn-g" onclick="mDrop()">🧪 ලෝහය දමන්න</button><button class="btn btn-r" onclick="mRes()">🔄 Reset</button></div>`;
+    window.mRes=()=>{const s=document.getElementById('mSol').value;document.getElementById('mLiq').style.background=s==='cuso4'?'rgba(37,99,235,.75)':'rgba(186,230,253,.35)';document.getElementById('mStrip').style.opacity='0';document.getElementById('mTube').querySelectorAll('.bub').forEach(b=>b.remove());ob.className='obs-box';ob.innerText='ලෝහය හා ද්‍රාවණය තෝරා ලෝහය දමන්න.';};
+    window.mDrop=()=>{mRes();const s=document.getElementById('mSol').value,m=document.getElementById('mMet').value,stEl=document.getElementById('mStrip'),lq=document.getElementById('mLiq'),tb=document.getElementById('mTube');
+      stEl.style.opacity='1';stEl.style.background=m==='Cu'?'#b45309':m==='Fe'?'#475569':'#cbd5e1';sfx('drop');
+      if(s==='cuso4'){
+        if(m==='Cu'){ob.innerText='❌ Cu මගින් CuSO₄ විස්ථාපනය නොකරයි (ප්‍රතික්‍රියා නැත).';}
+        else{setTimeout(()=>{if(stEl){stEl.style.background='#b45309';lq.style.background=m==='Fe'?'rgba(34,197,94,.45)':'rgba(226,232,240,.35)';ob.innerHTML=`✅ ${m} මගින් Cu විස්ථාපනය කර රතු-දුඹුරු <b>තඹ තැන්පත්</b> වේ! (${m} > Cu)`;}} ,700);}
+      }else{
+        const rate={Mg:14,Zn:7,Fe:3,Cu:0}[m];
+        for(let i=0;i<rate;i++){const b=document.createElement('div');b.className='bub';b.style.left=(20+Math.random()*24)+'px';b.style.animationDelay=(Math.random()*.7)+'s';tb.appendChild(b);}
+        ob.innerHTML=rate>0?`🫧 H₂ බුබුළු පිටවේ! සක්‍රියතා ශ්‍රේණිය: <b>Mg > Zn > Fe > Cu</b>`:'❌ Cu තනුක HCl සමඟ ප්‍රතික්‍රියා නොකරයි.';
+      }
+    };mRes();
+  }
+  else if(cfg.mode==='rate'){
+    let rTimer=null,gas=0,sec=0;
+    st.innerHTML=`<div id="rHud" class="hud">⏱️ 0.0 s | වායුව: 0 ml</div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div id="rAsm" class="tube-asm"><div class="flask" style="width:110px;height:115px;"><div id="rLiq" class="liq" style="height:55%;background:rgba(186,230,253,.45)"></div></div></div>
+        <div style="width:130px;height:28px;border:2px solid #cbd5e1;border-radius:4px;position:relative;background:#0f172a;"><div id="rSyr" style="position:absolute;left:0;top:0;bottom:0;width:0%;background:#38bdf888;transition:.15s;"></div></div>
+      </div>
+      <div class="burner"><div id="rFlm" class="flm"><div class="flm-o"></div><div class="flm-i"></div></div><div class="b-stem" style="height:26px"></div><div class="b-base"></div></div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="rSize"><option value="1">CaCO₃ විශාල කැබලි</option><option value="2.2">CaCO₃ කුඩු (වැඩි පෘෂ්ඨ වර්ගඵලය)</option></select>
+      <select id="rConc"><option value="1">තනුක HCl (1 mol dm⁻³)</option><option value="2">සාන්ද්‍ර HCl (2 mol dm⁻³)</option></select>
+      <select id="rTemp"><option value="1">කාමර උෂ්ණත්වය (25°C)</option><option value="2.2">රත් කළ (60°C - දැල්ල ON)</option></select>
+      <div class="row"><button class="btn btn-g" onclick="rGo()">▶️ ප්‍රතික්‍රියාව අරඹන්න</button><button class="btn btn-r" onclick="loadActivity('${curAct.id}')">🔄 Reset</button></div>`;
+    window.rGo=()=>{clearInterval(rTimer);gas=0;sec=0;const sp=(+document.getElementById('rSize').value)*(+document.getElementById('rConc').value)*(+document.getElementById('rTemp').value);
+      document.getElementById('rFlm').classList.toggle('on',+document.getElementById('rTemp').value>1);sfx('shake');ob.innerText='ප්‍රතික්‍රියාව සිදුවෙමින් පවතී...';
+      rTimer=addInt(()=>{sec+=0.2;gas=Math.min(100,gas+sp*2.4);document.getElementById('rSyr').style.width=gas+'%';document.getElementById('rHud').innerText=`⏱️ ${sec.toFixed(1)} s | වායුව: ${gas.toFixed(0)} ml`;if(gas>=100){clearInterval(rTimer);ob.innerHTML=`✅ සිරින්ජරය 100 ml පිරීමට ගත වූ කාලය = <b>${sec.toFixed(1)} s</b> (වැඩි පෘෂ්ඨ වර්ගඵලය/සාන්ද්‍රණය/උෂ්ණත්වය → ශීඝ්‍රතාව වැඩි වේ).`;}},150);
+    };
+  }
+  else if(cfg.mode==='conduct'){
+    st.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;">
+      <div id="cdBulb" style="width:48px;height:48px;border-radius:50%;background:#334155;border:3px solid #cbd5e1;margin-bottom:10px;transition:.3s;"></div>
+      <div class="beaker"><div style="position:absolute;top:0;left:35px;width:8px;height:85px;background:#1e293b;border:1px solid #94a3b8;"></div><div style="position:absolute;top:0;right:35px;width:8px;height:85px;background:#1e293b;border:1px solid #94a3b8;"></div><div id="cdLiq" class="liq" style="height:62%;background:rgba(186,230,253,.35)"></div></div></div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="cdSub" onchange="cdTest(false)"><option value="aq_nacl">NaCl ජලීය ද්‍රාවණය (අයනික)</option><option value="s_nacl">වියළි ඝන NaCl (අයනික ඝන)</option><option value="sugar">සීනි ද්‍රාවණය (සහසංයුජ)</option><option value="water">ආස්‍රැත ජලය</option></select>
+      <button class="btn btn-g" onclick="cdTest(true)">⚡ ස්විචය ON කර පරීක්ෂා කරන්න</button>`;
+    window.cdTest=(on)=>{const v=document.getElementById('cdSub').value,b=document.getElementById('cdBulb');if(!on){b.style.background='#334155';b.style.boxShadow='none';return;}
+      const ok=v==='aq_nacl';b.style.background=ok?'#fde047':'#334155';b.style.boxShadow=ok?'0 0 28px #facc15':'none';
+      ob.innerHTML=ok?'💡 <b>බුබුල දැල්වේ!</b> ජලීය NaCl වල නිදහස් චලනය වන අයන (Na⁺, Cl⁻) ඇත.':v==='s_nacl'?'❌ <b>බුබුල නොදැල්වේ!</b> ඝන NaCl වල අයන චලනය විය නොහැක.':'❌ <b>බුබුල නොදැල්වේ!</b> සහසංයුජ සංයෝග අයන නොසාදයි.';
+    };
+  }
+  else if(cfg.mode==='mix_evap'){
+    let step=0;
+    st.innerHTML=`<div style="display:flex;gap:24px;align-items:flex-end;">
+      <div id="mxBk" class="beaker" style="width:105px;height:110px;"><div class="liq" style="height:60%;background:rgba(186,230,253,.45)"><div id="mxSand" class="solid-bed" style="background:#d97706;"></div></div></div>
+      <div style="display:flex;flex-direction:column;align-items:center;">
+        <div style="width:105px;height:36px;border:3px solid #e2e8f0;border-radius:0 0 50px 50px;position:relative;overflow:hidden;background:#334155;"><div id="mxDishL" style="position:absolute;bottom:0;left:0;right:0;height:0%;background:rgba(186,230,253,.6);transition:1s;"></div><div id="mxCryst" style="position:absolute;bottom:2px;left:22px;right:22px;height:6px;background:#ffffff;opacity:0;transition:1s;"></div></div>
+        <div class="burner"><div id="mxFlm" class="flm"><div class="flm-o"></div><div class="flm-i"></div></div><div class="b-stem" style="height:26px"></div><div class="b-base"></div></div>
+      </div></div><div class="bench"></div>`;
+    ct.innerHTML=`<button class="btn" onclick="mx1()">1. ▽ පෙරහන් කඩදාසියෙන් පෙරන්න (වැලි ඉවත් කිරීම)</button>
+      <button class="btn btn-w" onclick="mx2()">2. 🔥 ලුණු පෙරණය වාෂ්පීකරණ දීසියේ රත් කරන්න</button>
+      <button class="btn btn-r" onclick="loadActivity('${curAct.id}')">🔄 Reset</button>`;
+    window.mx1=()=>{step=1;ob.className='obs-box';document.getElementById('mxSand').style.opacity='.2';document.getElementById('mxDishL').style.height='68%';sfx('drop');ob.innerHTML='✅ වැලි පෙරහන් කඩදාසියේ රැඳුණි. ලුණු ද්‍රාවණය වාෂ්පීකරණ දීසියට ලැබුණි. දැන් පියවර 2 ඔබන්න.';};
+    window.mx2=()=>{if(step<1){warnMsg(ob,'පළමුව පියවර 1 (පෙරීම) සිදු කරන්න!');return;}ob.className='obs-box';document.getElementById('mxFlm').classList.add('on');setTimeout(()=>{if(document.getElementById('mxDishL')){document.getElementById('mxDishL').style.height='0%';document.getElementById('mxCryst').style.opacity='1';ob.innerHTML='✅ ජලය වාෂ්ප වී <b>සුදු ලුණු ස්ඵටික</b> ඉතිරි විය!';}},1000);};
+  }
+  else if(cfg.mode==='distill'){
+    function renderDistill(){
+      st.innerHTML=`<div style="display:flex;gap:24px;align-items:flex-end;">
+        <div style="display:flex;flex-direction:column;align-items:center;"><div class="flask" style="width:95px;height:100px;"><div class="liq" style="height:55%;background:#3b82f6"></div></div><div class="burner"><div id="dsFlm" class="flm"><div class="flm-o"></div><div class="flm-i"></div></div><div class="b-stem" style="height:22px"></div><div class="b-base"></div></div></div>
+        <div style="width:90px;height:14px;background:rgba(56,189,248,.35);border:2px solid #cbd5e1;transform:rotate(14deg);margin-bottom:88px;"></div>
+        <div class="beaker" style="width:72px;height:85px;"><div id="dsPure" class="liq" style="height:0%;background:rgba(224,242,254,.65)"></div></div>
+      </div><div class="bench"></div>`;
+    }
+    renderDistill();
+    ct.innerHTML=`<button class="btn btn-w" onclick="dsGo()">🔥 ආසවන ප්ලාස්කුව රත් කරන්න</button>
+      <button class="btn btn-p" onclick="chGo()">🎨 කඩදාසි වර්ණලේඛ ශිල්පය (Chromatography)</button>`;
+    window.dsGo=()=>{
+      if(!document.getElementById('dsFlm')) renderDistill();
+      document.getElementById('dsFlm').classList.add('on');
+      setTimeout(()=>{if(document.getElementById('dsPure')){document.getElementById('dsPure').style.height='52%';sfx('drop');ob.innerHTML='✅ වාෂ්පය කන්ඩෙන්සරය තුළින් ඝනීභවනය වී <b>පිරිසිදු ආස්‍රැත ජලය</b> බීකරයට එක්රැස් විය!';}},850);
+    };
+    window.chGo=()=>{
+      st.innerHTML=`<div class="beaker" style="height:175px;width:130px;"><div class="liq" style="height:25%;background:rgba(56,189,248,.4)"></div><div style="position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:36px;height:140px;background:#f8fafc;border:1px solid #94a3b8;display:flex;flex-direction:column;justify-content:space-around;align-items:center;padding:12px 0;"><div id="ch1" style="width:18px;height:10px;border-radius:50%;background:#3b82f6;opacity:0;transition:1s;"></div><div id="ch2" style="width:18px;height:10px;border-radius:50%;background:#ef4444;opacity:0;transition:1s;"></div><div id="ch3" style="width:18px;height:10px;border-radius:50%;background:#eab308;opacity:0;transition:1s;"></div></div></div><div class="bench"></div>`;
+      setTimeout(()=>{['ch1','ch2','ch3'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).style.opacity='1';});ob.innerHTML='✅ තීන්ත මිශ්‍රණයේ අඩංගු වර්ණක ද්‍රව්‍ය (නිල්, රතු, කහ) ඉහළට ගමන් කර වෙන් විය!';},450);
+    };
+  }
+  else if(cfg.mode==='stdsol'){
+    let step=0;
+    st.innerHTML=`<div id="sHud" class="hud">⚖️ 0.00 g</div><div class="flask" style="width:110px;height:145px;"><div style="position:absolute;top:24px;left:0;right:0;border-top:2px dashed #fde047;"></div><div id="sLiq" class="liq" style="height:0%;background:rgba(186,230,253,.45)"><div id="sSalt" class="solid-bed"></div></div></div><div class="bench"></div>`;
+    ct.innerHTML=`<button class="btn" onclick="s1()">1. ⚖️ 58.5 g NaCl කිරා ප්ලාස්කුවට දමන්න</button>
+      <button class="btn btn-p" onclick="s2()">2. 💧 සලකුණ තෙක් ආස්‍රැත ජලය එක් කර සොලවන්න</button>`;
+    window.s1=()=>{step=1;ob.className='obs-box';document.getElementById('sHud').innerText='⚖️ 58.50 g NaCl';document.getElementById('sSalt').style.background='#ffffff';sfx('drop');ob.innerText='1 mol NaCl (58.5 g) ප්ලාස්කුවට දැමුවා. දැන් පියවර 2 ඔබන්න.';};
+    window.s2=()=>{if(step<1){warnMsg(ob,'පළමුව පියවර 1 (58.5 g NaCl දැමීම) සිදු කරන්න!');return;}ob.className='obs-box';document.getElementById('sSalt').style.background='transparent';document.getElementById('sLiq').style.height='82%';sfx('shake');ob.innerHTML='✅ ක්‍රමාංකිත සලකුණ (1 dm³) තෙක් ජලය පුරවා මිශ්‍ර කළා → <b>1 mol dm⁻³ NaCl ප්‍රාමාණික ද්‍රාවණය</b> සූදානම්!';};
+  }
+  else if(cfg.mode==='amylase'){
+    let mins=0;
+    st.innerHTML=`<div id="amHud" class="hud">⏱️ කාලය: 0 min</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+        ${[0,2,4,6].map(m=>`<div style="text-align:center;"><div id="sp_${m}" style="width:42px;height:42px;border-radius:50%;background:#1e1b4b;border:3px solid #e2e8f0;"></div><small>${m} min</small></div>`).join('')}
+      </div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="amType"><option value="live">සජීවී ඛේට ඇමයිලේස් (37°C)</option><option value="boiled">තැම්බූ ඇමයිලේස් (විනාශ වූ එන්සයිම)</option></select>
+      <button class="btn btn-g" onclick="amStep()">⏱️ +2 min ඉදිරියට ගොස් අයඩීන් පරීක්ෂා කරන්න</button>
+      <button class="btn btn-r" onclick="loadActivity('${curAct.id}')">🔄 Reset</button>`;
+    window.amStep=()=>{mins=Math.min(6,mins+2);document.getElementById('amHud').innerText=`⏱️ කාලය: ${mins} min`;const live=document.getElementById('amType').value==='live';sfx('drop');
+      const cols={2:live?'#312e81':'#1e1b4b',4:live?'#78350f':'#1e1b4b',6:live?'#b45309':'#1e1b4b'};
+      document.getElementById('sp_'+mins).style.background=cols[mins];
+      ob.innerHTML=live?(mins===6?'✅ මිනිත්තු 6 දී පිෂ්ඨය සම්පූර්ණයෙන් මෝල්ටෝස් බවට ජීර්ණය වූ නිසා අයඩීන් <b>දුඹුරු</b> පැහැ වේ!':'පිෂ්ඨය ක්‍රමයෙන් ජීර්ණය වෙමින් පවතී... (නැවත +2 min ඔබන්න)'):'❌ එන්සයිමය තැම්බීමෙන් අක්‍රිය වූ නිසා පිෂ්ඨය ජීර්ණය නොවේ (තද නිල් පැහැයම පවතී).';
+    };
+  }
+  else if(cfg.mode==='heat_rxn'){
+    let t=28;
+    st.innerHTML=`<div id="hrHud" class="hud">🌡️ 28.0°C</div><div id="hrBk" class="beaker" style="background:rgba(241,245,249,.15)"><div id="hrLiq" class="liq" style="height:60%;background:rgba(186,230,253,.45)"></div></div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="hrRx"><option value="exo">HCl + NaOH (උදාසීනීකරණය - තාපදායක)</option><option value="endo">යූරියා / NH₄Cl + ජලය (තාප අවශෝෂක)</option></select>
+      <button class="btn btn-g" onclick="hrMix()">🤝 මිශ්‍ර කර කලතන්න</button>`;
+    window.hrMix=()=>{const bk=document.getElementById('hrBk');bk.classList.remove('shaking');void bk.offsetWidth;bk.classList.add('shaking');sfx('shake');
+      const exo=document.getElementById('hrRx').value==='exo';t=exo?39.5:19.2;document.getElementById('hrHud').innerText=`🌡️ ${t.toFixed(1)}°C`;
+      document.getElementById('hrLiq').style.background=exo?'rgba(239,68,68,.45)':'rgba(56,189,248,.6)';
+      ob.innerHTML=exo?'🔥 උෂ්ණත්වය 28°C → 39.5°C දක්වා <b>ඉහළ ගියේය</b> → <b>තාපදායක ප්‍රතික්‍රියාවකි (ΔH &lt; 0)</b>.':'❄️ උෂ්ණත්වය 28°C → 19.2°C දක්වා <b>පහළ ගියේය</b> → <b>තාප අවශෝෂක ප්‍රතික්‍රියාවකි (ΔH &gt; 0)</b>.';
+    };
+  }
+  else if(cfg.mode==='electrolysis'){
+    st.innerHTML=`<div style="display:flex;gap:30px;align-items:flex-end;">
+      <div id="elBk" class="beaker" style="width:155px;height:145px;">
+        <div id="elCat" style="position:absolute;top:8px;left:32px;width:14px;height:90px;background:#475569;border-radius:3px;transition:1s;"></div>
+        <div id="elAno" style="position:absolute;top:8px;right:32px;width:14px;height:90px;background:#475569;border-radius:3px;"></div>
+        <div id="elLiq" class="liq" style="height:68%;background:rgba(56,189,248,.5)"></div>
+      </div></div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="elTyp" onchange="elRes()"><option value="water">ආම්ලික ජලය (කාබන් ඉලෙක්ට්‍රෝඩ)</option><option value="plate">CuSO₄ තුළ යකඩ හැන්ද තඹ ආලේපනය</option></select>
+      <button class="btn btn-g" onclick="elGo()">⚡ DC සැපයුම ON කරන්න</button>`;
+    window.elRes=()=>{document.getElementById('elBk').querySelectorAll('.bub').forEach(b=>b.remove());document.getElementById('elCat').style.background='#475569';document.getElementById('elAno').style.background=document.getElementById('elTyp').value==='plate'?'#b45309':'#475569';document.getElementById('elLiq').style.background=document.getElementById('elTyp').value==='plate'?'rgba(37,99,235,.65)':'rgba(186,230,253,.35)';};
+    window.elGo=()=>{elRes();const typ=document.getElementById('elTyp').value,bk=document.getElementById('elBk');
+      if(typ==='water'){
+        for(let i=0;i<8;i++){const b=document.createElement('div');b.className='bub';b.style.left='36px';b.style.animationDelay=(i*.1)+'s';bk.appendChild(b);}
+        for(let i=0;i<4;i++){const b=document.createElement('div');b.className='bub';b.style.left='110px';b.style.animationDelay=(i*.2)+'s';bk.appendChild(b);}
+        ob.innerHTML='✅ කැතෝඩයේ <b>H₂ (පරිමා 2)</b> ද, ඇනෝඩයේ <b>O₂ (පරිමා 1)</b> ද නිදහස් වේ!';
+      }else{
+        setTimeout(()=>{if(document.getElementById('elCat')){document.getElementById('elCat').style.background='#b45309';ob.innerHTML='✅ කැතෝඩය (-) ලෙස සම්බන්ධ කළ යකඩ කැබැල්ල මත දිලිසෙන <b>තඹ (Cu) ස්තරයක්</b> ආලේප විය!';}},800);
+      }
+    };elRes();
+  }
+}
+
+// ================= ENGINE 2: MICROSCOPE =================
+function initScope(cfg,st,ct,ob){
+  let slide=cfg.slides[0], zoom=1, blur=6, stained=false;
+  const names={onion:'ළූණු සිවිය (ශාක සෛල)',cheek:'කම්මුල් සෛල (සත්ත්ව සෛල)',paren:'මෘදුස්ථර පටකය',collen:'ස්ථූලකෝණාස්ථර පටකය',scleren:'දෘඪස්ථර පටකය',blood:'රුධිර සෛල (RBC/WBC)',muscle:'හෘද/පේශී පටකය'};
+  st.innerHTML=`<div class="hud-l" id="scHud">40x • Focus නැත</div>
+    <div class="scope-view"><div id="scIn" class="scope-inner" style="filter:blur(6px);"></div></div><div class="bench"></div>`;
+  ct.innerHTML=`<select id="scSel" onchange="window.scSlide(this.value)">${cfg.slides.map(s=>`<option value="${s}">${names[s]}</option>`).join('')}</select>
+    <div class="row"><button class="btn btn-p" onclick="window.scStain()">💧 සායම් බිංදුව දමන්න</button><button class="btn" onclick="window.scZoom(1)">4x</button><button class="btn" onclick="window.scZoom(1.5)">10x</button><button class="btn btn-g" onclick="window.scZoom(2.2)">40x</button></div>
+    <label class="slbl">Focus Knob (නාභිගත කිරීම): <span id="scF">නොපැහැදිලි</span></label>
+    <input type="range" min="0" max="100" value="15" oninput="window.scFocus(this.value)">`;
+  function drawCell(){
+    const el=document.getElementById('scIn');
+    const col=stained?(slide==='cheek'||slide==='blood'||slide==='muscle'?'#ec4899':'#7c3aed'):'#64748b';
+    let svg='';
+    if(slide==='onion'||slide==='paren') svg=`<svg viewBox="0 0 120 120" width="170"><g stroke="#1e293b" stroke-width="2" fill="${stained?'#e9d5ff':'#e2e8f0'}"><rect x="10" y="15" width="48" height="30"/><rect x="58" y="15" width="48" height="30"/><rect x="10" y="45" width="48" height="30"/><rect x="58" y="45" width="48" height="30"/><rect x="10" y="75" width="48" height="30"/><rect x="58" y="75" width="48" height="30"/></g><g fill="${col}"><circle cx="24" cy="28" r="4"/><circle cx="75" cy="30" r="4"/><circle cx="35" cy="58" r="4"/><circle cx="88" cy="60" r="4"/><circle cx="22" cy="88" r="4"/><circle cx="72" cy="90" r="4"/></g></svg>`;
+    else if(slide==='cheek') svg=`<svg viewBox="0 0 120 120" width="170"><path d="M25,40 Q45,15 70,35 Q85,60 55,80 Q20,75 25,40 Z" fill="${stained?'#fbcfe8':'#e2e8f0'}" stroke="#64748b" stroke-width="1.5"/><circle cx="52" cy="52" r="7" fill="${col}"/><path d="M72,65 Q95,55 105,80 Q95,105 70,95 Q60,80 72,65 Z" fill="${stained?'#fbcfe8':'#e2e8f0'}" stroke="#64748b" stroke-width="1.5"/><circle cx="85" cy="80" r="6" fill="${col}"/></svg>`;
+    else if(slide==='blood') svg=`<svg viewBox="0 0 120 120" width="170"><g fill="#ef4444" opacity=".85"><circle cx="30" cy="35" r="10"/><circle cx="65" cy="28" r="10"/><circle cx="90" cy="55" r="10"/><circle cx="45" cy="72" r="10"/><circle cx="75" cy="88" r="10"/></g><circle cx="58" cy="55" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><path d="M52,55 Q58,45 64,55 Q58,65 52,55" fill="#7c3aed"/></svg>`;
+    else if(slide==='collen') svg=`<svg viewBox="0 0 120 120" width="170"><g stroke="#15803d" stroke-width="4" fill="${stained?'#bbf7d0':'#e2e8f0'}"><polygon points="35,20 65,20 80,45 65,70 35,70 20,45"/><polygon points="65,45 95,45 110,70 95,95 65,95 50,70"/></g><g fill="#166534"><circle cx="35" cy="20" r="4"/><circle cx="65" cy="20" r="4"/><circle cx="80" cy="45" r="4"/><circle cx="65" cy="70" r="4"/><circle cx="35" cy="70" r="4"/></g><circle cx="50" cy="45" r="5" fill="${col}"/></svg>`;
+    else if(slide==='muscle') svg=`<svg viewBox="0 0 120 120" width="170"><g fill="${stained?'#fbcfe8':'#cbd5e1'}" stroke="#be185d" stroke-width="2"><rect x="10" y="20" width="100" height="20" rx="8"/><rect x="10" y="50" width="100" height="20" rx="8"/><rect x="10" y="80" width="100" height="20" rx="8"/></g><g stroke="#9d174d" stroke-width="1.5"><line x1="30" y1="20" x2="30" y2="40"/><line x1="60" y1="50" x2="60" y2="70"/><line x1="80" y1="80" x2="80" y2="100"/></g><g fill="${col}"><ellipse cx="48" cy="30" rx="7" ry="4"/><ellipse cx="75" cy="60" rx="7" ry="4"/><ellipse cx="40" cy="90" rx="7" ry="4"/></g></svg>`;
+    else svg=`<svg viewBox="0 0 120 120" width="170"><g stroke="#451a03" stroke-width="7" fill="${stained?'#fef08a':'#cbd5e1'}"><polygon points="35,20 65,20 80,50 65,80 35,80 20,50"/><polygon points="75,50 105,50 115,80 100,105 70,105 60,75"/></g></svg>`;
+    el.innerHTML=svg;
+  }
+  window.scSlide=(s)=>{slide=s;drawCell();};
+  window.scStain=()=>{stained=true;sfx('drop');drawCell();ob.innerText='සායම් දැමීම නිසා න්‍යෂ්ටිය හා සෛල බිත්ති පැහැදිලිව වෙන්ව පෙනේ.';};
+  window.scZoom=(z)=>{zoom=z;document.getElementById('scIn').style.transform=`scale(${zoom})`;document.getElementById('scHud').innerText=`${Math.round(zoom*40)}x`;};
+  window.scFocus=(v)=>{blur=Math.abs(v-72)/9;document.getElementById('scIn').style.filter=`blur(${blur.toFixed(1)}px)`;const ok=blur<0.8;document.getElementById('scF').innerText=ok?'පැහැදිලියි!':'නොපැහැදිලි';if(ok)ob.innerHTML=`✅ <b>${names[slide]}</b> ඉතා පැහැදිලිව නාභිගත විය!`;};
+  drawCell();
+}
+
+// ================= ENGINE 3: MECHANICS & MOTION =================
+function initPhys(cfg,st,ct,ob){
+  st.innerHTML=`<canvas id="pCan" class="sim-canvas" width="540" height="300"></canvas>`;
+  const can=document.getElementById('pCan'), ctx=can.getContext('2d');
+
+  if(cfg.mode==='motion'){
+    window.mU=2; window.mA=1.5; let t=0, run=false;
+    ct.innerHTML=`<label class="slbl">ආරම්භක ප්‍රවේගය u: <span id="uL">2</span> m/s</label><input type="range" min="0" max="8" value="2" oninput="window.mU=+this.value;document.getElementById('uL').innerText=this.value">
+      <label class="slbl">ත්වරණය a: <span id="aL">1.5</span> m/s²</label><input type="range" min="0" max="3" step="0.5" value="1.5" oninput="window.mA=+this.value;document.getElementById('aL').innerText=this.value">
+      <div class="row"><button class="btn btn-g" onclick="window.mGo()">▶️ අරඹන්න</button><button class="btn btn-r" onclick="window.mRes()">🔄 Reset</button></div>`;
+    window.mGo=()=>run=true; window.mRes=()=>{run=false;t=0;};
+    function loop(){
+      if(run&&t<6)t+=0.03;
+      const u=window.mU, a=window.mA, s=u*t+0.5*a*t*t, v=u+a*t;
+      ctx.clearRect(0,0,540,300);
+      ctx.strokeStyle='#64748b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(20,75);ctx.lineTo(520,75);ctx.stroke();
+      const cx=25+Math.min(470,s*6);
+      ctx.fillStyle='#38bdf8';ctx.fillRect(cx,45,36,22);
+      ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(cx+8,70,5,0,7);ctx.arc(cx+28,70,5,0,7);ctx.fill();
+      ctx.fillStyle='#e2e8f0';ctx.font='12px monospace';ctx.fillText(`t=${t.toFixed(1)}s  s=${s.toFixed(1)}m  v=${v.toFixed(1)}m/s`,20,25);
+      ctx.strokeStyle='#475569';ctx.strokeRect(30,115,210,160);ctx.strokeRect(290,115,210,160);
+      ctx.fillText('s-t ප්‍රස්තාරය',85,132);ctx.fillText('v-t ප්‍රස්තාරය',345,132);
+      ctx.strokeStyle='#22c55e';ctx.beginPath();for(let tt=0;tt<=t;tt+=0.1){const px=30+(tt/6)*200,py=270-Math.min(130,(u*tt+0.5*a*tt*tt)*1.6);if(tt===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();
+      ctx.strokeStyle='#f59e0b';ctx.beginPath();for(let tt=0;tt<=t;tt+=0.1){const px=290+(tt/6)*200,py=270-Math.min(130,(u+a*tt)*5);if(tt===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();
+      ob.innerHTML=`t = <b>${t.toFixed(1)} s</b> | විස්ථාපනය s = <b>${s.toFixed(1)} m</b> | ප්‍රවේගය v = <b>${v.toFixed(1)} m/s</b>`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='newton'){
+    window.nF=4; window.nM=2; let x=0, v=0, go=false;
+    ct.innerHTML=`<label class="slbl">එල්ලන බලය F: <span id="fL">4</span> N</label><input type="range" min="1" max="10" value="4" oninput="window.nF=+this.value;document.getElementById('fL').innerText=this.value">
+      <label class="slbl">ට්‍රොලි ස්කන්ධය m: <span id="mL">2</span> kg</label><input type="range" min="1" max="5" value="2" oninput="window.nM=+this.value;document.getElementById('mL').innerText=this.value">
+      <div class="row"><button class="btn btn-g" onclick="window.nStart()">▶️ මුදාහරින්න</button><button class="btn btn-r" onclick="window.nReset()">🔄 Reset</button></div>`;
+    window.nStart=()=>{go=true;}; window.nReset=()=>{go=false;x=0;v=0;};
+    function loop(){
+      const acc=window.nF/window.nM;
+      if(go&&x<320){v+=acc*0.04;x+=v;}
+      ctx.clearRect(0,0,540,300);
+      ctx.fillStyle='#334155';ctx.fillRect(20,130,410,12);
+      ctx.strokeStyle='#cbd5e1';ctx.beginPath();ctx.arc(435,130,14,0,7);ctx.stroke();
+      ctx.fillStyle='#38bdf8';ctx.fillRect(40+x,92,56,34);
+      ctx.strokeStyle='#facc15';ctx.beginPath();ctx.moveTo(96+x,110);ctx.lineTo(435,116);ctx.lineTo(449,130+Math.min(120,x*0.35));ctx.stroke();
+      ctx.fillStyle='#ef4444';ctx.fillRect(438,130+Math.min(120,x*0.35),22,24);
+      ctx.fillStyle='#e2e8f0';ctx.font='14px monospace';ctx.fillText(`F = ${window.nF} N | m = ${window.nM} kg | a = F/m = ${acc.toFixed(2)} m/s²`,25,40);
+      ob.innerHTML=`ත්වරණය <b>a = ${acc.toFixed(2)} m/s²</b> (F වැඩි කළ විට a වැඩි වේ; m වැඩි කළ විට a අඩු වේ).`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='friction'){
+    window.frS=0.45; window.frPull=0; let x=0;
+    ct.innerHTML=`<select id="frSurf" onchange="window.frS=+this.value"><option value="0.2">වීදුරු පෘෂ්ඨය (සුමට - μ=0.2)</option><option value="0.45" selected>ලී පෘෂ්ඨය (μ=0.45)</option><option value="0.75">වැලි කඩදාසි (රළු - μ=0.75)</option></select>
+      <label class="slbl">දුනු තරාදියෙන් අදින බලය: <span id="frP">0</span> N</label>
+      <input type="range" min="0" max="12" step="0.5" value="0" oninput="window.frPull=+this.value;document.getElementById('frP').innerText=this.value">`;
+    function loop(){
+      const lim=10*window.frS, moving=window.frPull>lim;
+      if(moving)x=(x+2.2)%260; else x=0;
+      ctx.clearRect(0,0,540,300);
+      ctx.fillStyle='#475569';ctx.fillRect(20,190,500,20);
+      ctx.fillStyle='#d97706';ctx.fillRect(80+x,138,70,50);
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(150+x,163);ctx.lineTo(220+x,163);ctx.stroke();
+      ctx.fillStyle='#f8fafc';ctx.fillRect(220+x,150,70,26);ctx.fillStyle='#0f172a';ctx.font='bold 12px monospace';ctx.fillText(window.frPull.toFixed(1)+' N',232+x,167);
+      ctx.fillStyle='#e2e8f0';ctx.font='13px sans-serif';ctx.fillText(`සීමාකාරී ඝර්ෂණ බලය = ${lim.toFixed(1)} N | තත්ත්වය: ${moving?'ලිස්සා යයි (ගතික ඝර්ෂණය)':'නිශ්චලයි (ස්ථිතික ඝර්ෂණය)'}`,25,45);
+      ob.innerHTML=moving?`✅ සීමාකාරී ඝර්ෂණය (${lim.toFixed(1)} N) ඉක්මවූ නිසා කුට්ටිය චලනය වේ!`:`කුට්ටිය නිශ්චලයි (ස්ථිතික ඝර්ෂණය = ${window.frPull} N).`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='resultant'||cfg.mode==='equil'){
+    window.rf1=6; window.rf2=6; window.rang=60;
+    ct.innerHTML=`<label class="slbl">F₁: <span id="rF1">6</span> N</label><input type="range" min="1" max="10" value="6" oninput="window.rf1=+this.value;document.getElementById('rF1').innerText=this.value">
+      <label class="slbl">F₂: <span id="rF2">6</span> N</label><input type="range" min="1" max="10" value="6" oninput="window.rf2=+this.value;document.getElementById('rF2').innerText=this.value">
+      <label class="slbl">කෝණය θ: <span id="rAng">60</span>°</label><input type="range" min="0" max="180" step="15" value="60" oninput="window.rang=+this.value;document.getElementById('rAng').innerText=this.value">`;
+    function loop(){
+      const rad=window.rang*Math.PI/180, rx=window.rf1+window.rf2*Math.cos(rad), ry=window.rf2*Math.sin(rad), R=Math.hypot(rx,ry);
+      ctx.clearRect(0,0,540,300);
+      const cx=230, cy=170, sc=13;
+      ctx.fillStyle='#cbd5e1';ctx.beginPath();ctx.arc(cx,cy,9,0,7);ctx.fill();
+      ctx.lineWidth=4;
+      ctx.strokeStyle='#38bdf8';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+window.rf1*sc,cy);ctx.stroke();
+      ctx.strokeStyle='#22c55e';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+window.rf2*sc*Math.cos(rad),cy-window.rf2*sc*Math.sin(rad));ctx.stroke();
+      ctx.strokeStyle='#ef4444';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+rx*sc,cy-ry*sc);ctx.stroke();ctx.setLineDash([]);
+      if(cfg.mode==='equil'){ctx.strokeStyle='#facc15';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx-rx*sc,cy+ry*sc);ctx.stroke();}
+      ctx.fillStyle='#e2e8f0';ctx.font='13px monospace';ctx.fillText(`සම්ප්‍රයුක්තය R = ${R.toFixed(2)} N`,20,30);
+      ob.innerHTML=cfg.mode==='equil'?`මුදුව සමතුලිත කිරීමට 3 වන බලය <b>F₃ = ${R.toFixed(2)} N</b> ලෙස ප්‍රතිවිරුද්ධ දිශාවට යෙදිය යුතුය.`:`බල දෙකේ සම්ප්‍රයුක්තය <b>R = ${R.toFixed(2)} N</b> (රතු ඉරි).`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='moments'){
+    window.mF1=4; window.mD1=20; window.mF2=4; window.mD2=20;
+    ct.innerHTML=`<label class="slbl">වම් බර F₁: <span id="mf1">4</span> N | දුර d₁: <span id="md1">20</span> cm</label>
+      <div class="row"><input type="range" min="1" max="8" value="4" oninput="window.mF1=+this.value;document.getElementById('mf1').innerText=this.value"><input type="range" min="5" max="45" step="5" value="20" oninput="window.mD1=+this.value;document.getElementById('md1').innerText=this.value"></div>
+      <label class="slbl">දකුණු බර F₂: <span id="mf2">4</span> N | දුර d₂: <span id="md2">20</span> cm</label>
+      <div class="row"><input type="range" min="1" max="8" value="4" oninput="window.mF2=+this.value;document.getElementById('mf2').innerText=this.value"><input type="range" min="5" max="45" step="5" value="20" oninput="window.mD2=+this.value;document.getElementById('md2').innerText=this.value"></div>`;
+    function loop(){
+      const lM=window.mF1*window.mD1, rM=window.mF2*window.mD2, tilt=Math.max(-0.28,Math.min(0.28,(rM-lM)/180));
+      ctx.clearRect(0,0,540,300);
+      ctx.fillStyle='#64748b';ctx.beginPath();ctx.moveTo(270,150);ctx.lineTo(250,210);ctx.lineTo(290,210);ctx.fill();
+      ctx.save();ctx.translate(270,150);ctx.rotate(tilt);
+      ctx.fillStyle='#eab308';ctx.fillRect(-200,-6,400,12);
+      ctx.fillStyle='#38bdf8';ctx.fillRect(-window.mD1*4-12,6,24,26);
+      ctx.fillStyle='#ef4444';ctx.fillRect(window.mD2*4-12,6,24,26);
+      ctx.restore();
+      ctx.fillStyle='#e2e8f0';ctx.font='13px monospace';ctx.fillText(`වම් ඝූර්ණය = ${lM} Ncm | දකුණු ඝූර්ණය = ${rM} Ncm`,95,35);
+      ob.innerHTML=lM===rM?`✅ <b>සමතුලිතයි!</b> F₁d₁ = F₂d₂ (${lM} Ncm = ${rM} Ncm)`:`අසමතුලිතයි! ${lM>rM?'වම්':'දකුණු'} පසට ඇල වේ.`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+}
+
+// ================= ENGINE 4: HYDROSTATICS & HEAT =================
+function initHydro(cfg,st,ct,ob){
+  if(cfg.mode==='depth'){
+    window.hyOpen=false; window.hyRho=1;
+    st.innerHTML=`<canvas id="hyCan" class="sim-canvas" width="540" height="300"></canvas>`;
+    ct.innerHTML=`<select onchange="window.hyRho=+this.value"><option value="1">පිරිසිදු ජලය</option><option value="1.3">ලුණු ද්‍රාවණය (වැඩි ඝනත්වය)</option></select>
+      <button class="btn btn-g" onclick="window.hyOpen=!window.hyOpen">🚰 සිදුරු 3 ඇබ ගලවන්න / වසන්න</button>`;
+    const c=document.getElementById('hyCan'), ctx=c.getContext('2d');
+    function loop(){
+      ctx.clearRect(0,0,540,300);
+      ctx.strokeStyle='#cbd5e1';ctx.lineWidth=3;ctx.strokeRect(50,40,100,220);
+      ctx.fillStyle=window.hyRho>1?'rgba(45,212,191,.45)':'rgba(56,189,248,.45)';ctx.fillRect(52,55,96,203);
+      [95,155,215].forEach((y,idx)=>{
+        ctx.fillStyle='#070d18';ctx.fillRect(148,y,6,6);
+        if(window.hyOpen){
+          const spd=(idx+1)*38*window.hyRho;
+          ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(152,y+3);
+          ctx.quadraticCurveTo(152+spd,y+8,152+spd*1.4,265);ctx.stroke();
+        }
+      });
+      ob.innerHTML=window.hyOpen?'✅ ගැඹුර වැඩි වන විට (පතුලටම ආසන්න සිදුර) පීඩනය වැඩි නිසා ජලය වැඩිම දුරකට විදී (P = hρg)!':'ඇබ ගලවා ජල ධාරා නිරීක්ෂණය කරන්න.';
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='shape'){
+    window.shLvl=0;
+    st.innerHTML=`<canvas id="shCan" class="sim-canvas" width="540" height="300"></canvas>`;
+    ct.innerHTML=`<label class="slbl">ජල මට්ටම (h): <span id="shL">0</span>%</label><input type="range" min="0" max="80" value="0" oninput="window.shLvl=+this.value;document.getElementById('shL').innerText=this.value">`;
+    const c=document.getElementById('shCan'), ctx=c.getContext('2d');
+    function loop(){
+      ctx.clearRect(0,0,540,300);
+      const h=window.shLvl*2;
+      ctx.fillStyle='rgba(56,189,248,.55)';ctx.fillRect(50,240,420,16);
+      const shapes=[[60,0,30],[150,25,25],[240,-20,45],[340,15,20],[430,-15,32]];
+      shapes.forEach(([x,sk,w])=>{
+        ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(x,240);ctx.lineTo(x+sk,60);ctx.lineTo(x+sk+w,60);ctx.lineTo(x+w,240);ctx.stroke();
+        if(h>0){const frac=h/180;ctx.fillStyle='rgba(56,189,248,.6)';ctx.beginPath();ctx.moveTo(x+2,240);ctx.lineTo(x+sk*frac+2,240-h);ctx.lineTo(x+sk*frac+w-2,240-h);ctx.lineTo(x+w-2,240);ctx.fill();}
+      });
+      if(h>0){ctx.strokeStyle='#ef4444';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(40,240-h);ctx.lineTo(500,240-h);ctx.stroke();ctx.setLineDash([]);}
+      ob.innerHTML=h>0?'✅ නළවල හැඩය හා පළල වෙනස් වුවද, සෑම නළයකම ජල කඳේ <b>සිරස් උස (h) සමානයි</b>!':'ජල මට්ටම වැඩි කර බලන්න.';
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='arch'){
+    st.innerHTML=`<div id="arSp" style="background:#f8fafc;color:#0f172a;padding:4px 12px;border-radius:6px;font-weight:800;margin-bottom:6px;">දුනු තරාදිය: 5.40 N</div>
+      <div style="display:flex;gap:34px;align-items:flex-end;padding-top:26px;">
+        <div style="position:relative;width:115px;height:145px;border:3px solid #cbd5e1;border-top:none;border-radius:0 0 10px 10px;">
+          <div style="position:absolute;right:-26px;top:40px;width:26px;height:6px;border-bottom:3px solid #cbd5e1;transform:rotate(16deg);"></div>
+          <div id="arStr" style="position:absolute;right:-30px;top:47px;width:5px;height:0;background:#38bdf8;transition:.2s;"></div>
+          <div id="arW" class="liq" style="height:70%;background:rgba(56,189,248,.45)"></div>
+          <div id="arBlk" style="position:absolute;left:50%;transform:translateX(-50%);top:-24px;width:44px;height:44px;background:#64748b;border:2px solid #fff;transition:.3s;display:flex;align-items:center;justify-content:center;font-size:.7rem;">200cm³</div>
+        </div>
+        <div style="width:76px;height:115px;border:3px solid #cbd5e1;border-top:none;border-radius:0 0 10px 10px;position:relative;"><div id="arDisp" class="liq" style="height:0%;background:rgba(34,197,94,.55)"></div></div>
+      </div><div class="bench"></div>`;
+    ct.innerHTML=`<select id="arObj" onchange="window.arUpd()"><option value="5.4">ඇලුමිනියම් (5.4 N)</option><option value="15.6">යකඩ (15.6 N)</option><option value="5.0">ගල් කැබැල්ල (5.0 N)</option></select>
+      <select id="arLiq" onchange="window.arUpd()"><option value="1">ජලය (1.0 g/cm³)</option><option value="1.2">ලුණු ද්‍රාවණය (1.2 g/cm³)</option></select>
+      <label class="slbl">ගිල්වීම: <span id="arS">0</span>%</label><input id="arSl" type="range" min="0" max="100" step="10" value="0" oninput="window.arUpd()">`;
+    let prev=0;
+    window.arUpd=()=>{
+      const w1=+document.getElementById('arObj').value, rho=+document.getElementById('arLiq').value, sub=+document.getElementById('arSl').value;
+      document.getElementById('arS').innerText=sub;
+      const u=(sub/100)*2*rho, w2=w1-u;
+      document.getElementById('arSp').innerText=`දුනු තරාදිය: ${w2.toFixed(2)} N`;
+      document.getElementById('arBlk').style.top=sub===0?'-24px':(43-44*(1-sub/100))+'px';
+      document.getElementById('arDisp').style.height=(sub*.75)+'%';
+      if(sub>prev){document.getElementById('arStr').style.height='88px';sfx('drop');setTimeout(()=>{if(document.getElementById('arStr'))document.getElementById('arStr').style.height='0';},300);}
+      prev=sub;
+      ob.innerHTML=`W₁=${w1.toFixed(2)} N | W₂=${w2.toFixed(2)} N | <b>උත්ප්ලාවකතාව = ${u.toFixed(2)} N</b> = විස්ථාපිත ද්‍රව බර.`;
+    };arUpd();
+  }
+  else if(cfg.mode==='heat'){
+    let temp=-5, time=0, pts=[], on=false, mode='curve';
+    st.innerHTML=`<div id="htHud" class="hud">🌡️ -5°C</div><canvas id="htCan" class="sim-canvas" width="540" height="285"></canvas>`;
+    ct.innerHTML=`<div class="row"><button class="btn btn-w" onclick="window.htBurn()">🔥 දැල්ල ON/OFF</button><button class="btn btn-p" onclick="window.htMode()">🔄 බෝලය හා මුදුව / තාපන වක්‍රය</button></div>`;
+    window.htBurn=()=>{on=!on;}; window.htMode=()=>{mode=mode==='curve'?'ball':'curve';temp=mode==='curve'?-5:28;time=0;pts=[];};
+    const c=document.getElementById('htCan'), ctx=c.getContext('2d');
+    addInt(()=>{
+      if(mode==='curve'&&on&&time<100){
+        time+=2;
+        if(time<12)temp=-5+(time/12)*5;
+        else if(time<34)temp=0;
+        else if(time<72)temp=((time-34)/38)*100;
+        else temp=100;
+        pts.push({t:time,y:temp});
+      }else if(mode==='ball'){if(on&&temp<180)temp+=10;else if(!on&&temp>28)temp-=8;}
+      document.getElementById('htHud').innerText=`🌡️ ${temp.toFixed(0)}°C`;
+      ctx.clearRect(0,0,540,285);
+      if(mode==='curve'){
+        ctx.strokeStyle='#64748b';ctx.strokeRect(45,25,460,225);
+        ctx.fillStyle='#94a3b8';ctx.font='12px sans-serif';ctx.fillText('100°C (වාෂ්පීකරණය)',52,55);ctx.fillText('0°C (විලයනය)',52,215);
+        ctx.strokeStyle='#f59e0b';ctx.lineWidth=3;ctx.beginPath();
+        pts.forEach((p,i)=>{const px=45+(p.t/100)*450,py=235-((p.y+5)/105)*200;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.stroke();
+        ob.innerHTML=temp===0?'❄️ <b>0°C තිරස් කොටස:</b> විලයනයේ ගුප්ත තාපය!':temp===100?'💨 <b>100°C තිරස් කොටස:</b> වාෂ්පීකරණයේ ගුප්ත තාපය!':'දැල්ල ON කර අයිස් තාපන වක්‍රය නිරීක්ෂණය කරන්න.';
+      }else{
+        const r=18+(temp-28)*0.05;
+        ctx.strokeStyle='#cbd5e1';ctx.lineWidth=5;ctx.beginPath();ctx.arc(270,175,20,0,7);ctx.stroke();
+        ctx.fillStyle=temp>90?'#ef4444':'#eab308';ctx.beginPath();ctx.arc(270,110,r,0,7);ctx.fill();
+        ob.innerHTML=r>20?'🔥 ප්‍රසාරණය වූ පිත්තල බෝලය මුදුව තුළින් <b>ගමන් නොකරයි</b>!':'කාමර උෂ්ණත්වයේදී බෝලය මුදුව තුළින් පහසුවෙන් යයි. රත් කර බලන්න.';
+      }
+    },180);
+  }
+}
+
+// ================= ENGINE 5: WAVES & SOUND =================
+function initWave(cfg,st,ct,ob){
+  st.innerHTML=`<canvas id="wCan" class="sim-canvas" width="540" height="295"></canvas>`;
+  window.wT='trans'; window.wF=2; window.wA=45; window.sHz=440; let ph=0;
+  ct.innerHTML=cfg.mode==='wave'
+    ?`<select onchange="window.wT=this.value"><option value="trans">තීර්යක් තරංග (Transverse)</option><option value="long">අන්වායාම තරංග (Longitudinal)</option></select>
+      <label class="slbl">සංඛ්‍යාතය f: <span id="wfL">2</span> Hz</label><input type="range" min="1" max="5" step="0.5" value="2" oninput="window.wF=+this.value;document.getElementById('wfL').innerText=this.value">`
+    :`<label class="slbl">සංඛ්‍යාතය (තාරතාව): <span id="sfL">440</span> Hz</label><input type="range" min="220" max="880" step="20" value="440" oninput="window.wF=+this.value/200;window.sHz=+this.value;document.getElementById('sfL').innerText=this.value">
+      <label class="slbl">විස්තාරය (සැර): <span id="saL">45</span></label><input type="range" min="15" max="75" value="45" oninput="window.wA=+this.value;document.getElementById('saL').innerText=this.value">
+      <button class="btn btn-g" onclick="sfx('tone',window.sHz)">🔊 නාදයට සවන් දෙන්න</button>`;
+  const c=document.getElementById('wCan'), ctx=c.getContext('2d');
+  function loop(){
+    ph+=0.06*window.wF;
+    ctx.clearRect(0,0,540,295);
+    ctx.strokeStyle='#334155';ctx.beginPath();ctx.moveTo(20,150);ctx.lineTo(520,150);ctx.stroke();
+    if(window.wT==='trans'||cfg.mode==='sound'){
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.beginPath();
+      for(let x=20;x<=520;x+=4){const y=150-Math.sin((x/45)*window.wF-ph)*window.wA;if(x===20)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
+    }else{
+      for(let i=0;i<32;i++){const x=30+i*15+Math.sin(i*0.5*window.wF-ph)*10;ctx.fillStyle='#22c55e';ctx.fillRect(x,110,4,80);}
+    }
+    ob.innerHTML=cfg.mode==='sound'?`සංඛ්‍යාතය වැඩි වන විට <b>තාරතාව</b> වැඩි වේ; විස්තාරය වැඩි වන විට <b>සැර</b> වැඩි වේ.`:`<b>v = f × λ</b> (තීර්යක් හා අන්වායාම තරංග චලනය).`;
+    activeRaf=requestAnimationFrame(loop);
+  }loop();
+}
+
+// ================= ENGINE 6: OPTICS =================
+function initOptics(cfg,st,ct,ob){
+  st.innerHTML=`<canvas id="oCan" class="sim-canvas" width="540" height="305"></canvas>`;
+  const c=document.getElementById('oCan'), ctx=c.getContext('2d');
+  if(cfg.mode==='mirror'||cfg.mode==='tir'){
+    window.opAng=35;
+    ct.innerHTML=`<label class="slbl">පතන කෝණය (i): <span id="opL">35</span>°</label><input type="range" min="10" max="75" value="35" oninput="window.opAng=+this.value;document.getElementById('opL').innerText=this.value">`;
+    function loop(){
+      ctx.clearRect(0,0,540,305);
+      const cx=270, cy=180, rad=window.opAng*Math.PI/180;
+      ctx.strokeStyle='#64748b';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(cx,30);ctx.lineTo(cx,270);ctx.stroke();ctx.setLineDash([]);
+      if(cfg.mode==='mirror'){
+        ctx.strokeStyle='#94a3b8';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(100,cy);ctx.lineTo(440,cy);ctx.stroke();
+        ctx.strokeStyle='#facc15';ctx.lineWidth=3;
+        ctx.beginPath();ctx.moveTo(cx-Math.sin(rad)*140,cy-Math.cos(rad)*140);ctx.lineTo(cx,cy);ctx.lineTo(cx+Math.sin(rad)*140,cy-Math.cos(rad)*140);ctx.stroke();
+        ob.innerHTML=`✅ පතන කෝණය i = <b>${window.opAng}°</b> | පරාවර්තන කෝණය r = <b>${window.opAng}°</b> (i = r)`;
+      }else{
+        ctx.fillStyle='rgba(56,189,248,.22)';ctx.beginPath();ctx.arc(cx,cy,95,0,Math.PI);ctx.fill();
+        ctx.strokeStyle='#facc15';ctx.lineWidth=3;
+        ctx.beginPath();ctx.moveTo(cx-Math.sin(rad)*130,cy+Math.cos(rad)*130);ctx.lineTo(cx,cy);
+        if(window.opAng>42){ctx.lineTo(cx+Math.sin(rad)*130,cy+Math.cos(rad)*130);ctx.stroke();ob.innerHTML=`✅ <b>පූර්ණ අභ්‍යන්තර පරාවර්තනය!</b> (${window.opAng}° &gt; 42° අවධි කෝණය)`;}
+        else{const rRad=Math.asin(Math.min(1,1.5*Math.sin(rad)));ctx.lineTo(cx+Math.sin(rRad)*130,cy-Math.cos(rRad)*130);ctx.stroke();ob.innerHTML=`කිරණය වාතයට වර්තනය වේ (අවධි කෝණය = 42°).`;}
+      }
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }else{
+    window.lu=24; window.lv=24;
+    ct.innerHTML=`<label class="slbl">වස්තු දුර u (f = 12 cm): <span id="luL">24</span> cm</label><input type="range" min="16" max="48" value="24" oninput="window.lu=+this.value;document.getElementById('luL').innerText=this.value">
+      <label class="slbl">තිරයේ දුර v: <span id="lvL">24</span> cm</label><input type="range" min="15" max="55" value="24" oninput="window.lv=+this.value;document.getElementById('lvL').innerText=this.value">`;
+    function loop(){
+      ctx.clearRect(0,0,540,305);
+      const ox=235, cy=160, f=12, sc=4.2;
+      const vTrue=(window.lu*f)/(window.lu-f), blur=Math.abs(window.lv-vTrue);
+      ctx.strokeStyle='#475569';ctx.beginPath();ctx.moveTo(20,cy);ctx.lineTo(520,cy);ctx.stroke();
+      ctx.fillStyle='rgba(56,189,248,.35)';ctx.beginPath();ctx.ellipse(ox,cy,9,75,0,0,7);ctx.fill();
+      const ux=ox-window.lu*sc;
+      ctx.fillStyle='#f97316';ctx.fillRect(ux-4,cy-35,8,35);ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(ux,cy-42,6,0,7);ctx.fill();
+      ctx.strokeStyle='rgba(250,204,21,.6)';ctx.lineWidth=1.5;
+      const vx=ox+vTrue*sc, ih=42*(vTrue/window.lu);
+      ctx.beginPath();ctx.moveTo(ux,cy-42);ctx.lineTo(ox,cy-42);ctx.lineTo(vx,cy+ih);ctx.moveTo(ux,cy-42);ctx.lineTo(vx,cy+ih);ctx.stroke();
+      const sx=ox+window.lv*sc;
+      ctx.strokeStyle='#e2e8f0';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(sx,cy-75);ctx.lineTo(sx,cy+75);ctx.stroke();
+      ctx.fillStyle=blur<1.5?'#fde047':'rgba(253,224,71,.35)';ctx.beginPath();ctx.arc(sx-6,cy+ih,4+blur*.35,0,7);ctx.fill();
+      ob.innerHTML=blur<1.5?`✅ <b>තියුණු යටිකුරු ප්‍රතිබිම්බයක් තිරය මත ලැබුණි!</b> (v = ${vTrue.toFixed(1)} cm)`:`තිරය v = ${vTrue.toFixed(1)} cm අසලට ගෙනැවිත් නාභිගත කරන්න.`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+}
+
+// ================= ENGINE 7: ELECTRICITY & ELECTRONICS =================
+function initElec(cfg,st,ct,ob){
+  if(cfg.mode==='ohm'){
+    let data=[], sw=true, off=0;
+    st.innerHTML=`<div class="hud" id="oHud">V=6.0V | I=1.50A</div><canvas id="oCan" class="sim-canvas" width="540" height="295"></canvas>`;
+    ct.innerHTML=`<label class="slbl">වෝල්ටීයතාව V: <span id="ovL">6</span> V</label><input id="ovS" type="range" min="0" max="12" value="6" oninput="window.oUpd()">
+      <label class="slbl">ප්‍රතිරෝධය R: <span id="orL">4</span> Ω</label><input id="orS" type="range" min="2" max="20" value="4" oninput="window.oChgR()">
+      <div class="row"><button class="btn btn-g" onclick="window.oSw()">⚡ ස්විචය</button><button class="btn" onclick="window.oRec()">📝 සටහන් කරන්න</button><button class="btn btn-r" onclick="window.oClr()">🗑️ මකන්න</button></div>`;
+    window.oSw=()=>{sw=!sw;window.oUpd();};
+    window.oChgR=()=>{data=[];window.oUpd();};
+    window.oClr=()=>{data=[];window.oUpd();};
+    window.oRec=()=>{if(!sw){warnMsg(ob,'දත්ත ගැනීමට පළමුව ස්විචය ON කරන්න!');return;}const V=+document.getElementById('ovS').value,R=+document.getElementById('orS').value;if(!data.some(p=>p.V===V))data.push({V,I:V/R});window.oUpd();};
+    window.oUpd=()=>{
+      ob.className='obs-box';
+      const V=+document.getElementById('ovS').value, R=+document.getElementById('orS').value, I=sw?V/R:0;
+      document.getElementById('ovL').innerText=V;document.getElementById('orL').innerText=R;
+      document.getElementById('oHud').innerText=`V=${(sw?V:0).toFixed(1)}V | I=${I.toFixed(2)}A`;
+      ob.innerHTML=data.length>1?`📈 V ∝ I සරල රේඛීය ප්‍රස්තාරය | අනුක්‍රමණය R = ${R} Ω`:`V අගයන් කිහිපයක් සඳහා "සටහන් කරන්න" ඔබන්න.`;
+    };
+    const c=document.getElementById('oCan'), ctx=c.getContext('2d');
+    function loop(){
+      const V=+document.getElementById('ovS').value, R=+document.getElementById('orS').value, I=sw?V/R:0;
+      off-=I*1.8;
+      ctx.clearRect(0,0,540,295);
+      ctx.strokeStyle='#64748b';ctx.lineWidth=3;ctx.strokeRect(30,50,190,180);
+      if(I>0){ctx.strokeStyle='#38bdf8';ctx.setLineDash([7,9]);ctx.lineDashOffset=off;ctx.strokeRect(30,50,190,180);ctx.setLineDash([]);}
+      ctx.fillStyle=I>0?`rgba(250,204,21,${Math.min(1,0.3+I/2)})`:'#334155';ctx.beginPath();ctx.arc(125,50,16,0,7);ctx.fill();
+      ctx.strokeStyle='#94a3b8';ctx.lineWidth=2;ctx.strokeRect(275,35,230,215);
+      ctx.fillStyle='#cbd5e1';ctx.font='12px sans-serif';ctx.fillText('V - I ප්‍රස්තාරය',340,24);
+      if(data.length>0){
+        const pts=[...data].sort((a,b)=>a.I-b.I), mI=Math.max(3,...pts.map(p=>p.I));
+        ctx.strokeStyle='#22c55e';ctx.beginPath();
+        pts.forEach((p,i)=>{const px=275+(p.I/mI)*220,py=250-(p.V/12)*200;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.stroke();
+        pts.forEach(p=>{ctx.fillStyle='#38bdf8';ctx.beginPath();ctx.arc(275+(p.I/mI)*220,250-(p.V/12)*200,5,0,7);ctx.fill();});
+      }
+      activeRaf=requestAnimationFrame(loop);
+    }loop();window.oUpd();
+  }
+  else if(cfg.mode==='diode'){
+    let fwd=true, ph=0; window.dRec='half';
+    st.innerHTML=`<canvas id="dCan" class="sim-canvas" width="540" height="295"></canvas>`;
+    ct.innerHTML=`<div class="row"><button class="btn btn-g" onclick="window.dPol()">🔄 ඩයෝඩ ධ්‍රැව මාරු කරන්න</button><select onchange="window.dRec=this.value"><option value="half">අර්ධ තරංග සෘජුකරණය</option><option value="full">පූර්ණ තරංග සෘජුකරණය</option></select></div>`;
+    window.dPol=()=>{fwd=!fwd;};
+    const c=document.getElementById('dCan'), ctx=c.getContext('2d');
+    function loop(){
+      ph+=0.08; ctx.clearRect(0,0,540,295);
+      ctx.fillStyle=fwd?'#22c55e':'#334155';ctx.beginPath();ctx.arc(110,90,26,0,7);ctx.fill();
+      ctx.fillStyle='#e2e8f0';ctx.font='13px sans-serif';ctx.fillText(fwd?'පෙර නැඹුරු (LED ON)':'පසු නැඹුරු (LED OFF)',45,145);
+      ctx.strokeStyle='#64748b';ctx.strokeRect(240,40,270,210);
+      ctx.strokeStyle='#38bdf8';ctx.lineWidth=3;ctx.beginPath();
+      for(let x=0;x<260;x+=3){const s=Math.sin(x*0.07-ph);const y=window.dRec==='half'?(s>0?s:0):Math.abs(s);const py=190-y*90;if(x===0)ctx.moveTo(245+x,py);else ctx.lineTo(245+x,py);}ctx.stroke();
+      ob.innerHTML=`p-n ඩයෝඩය එක් දිශාවකට පමණක් ධාරාව ගෙන යයි (${window.dRec==='half'?'අර්ධ තරංග':'පූර්ණ තරංග'} DC ප්‍රතිදානය).`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+  else if(cfg.mode==='induction'){
+    window.mx=80; window.iAuto=false; window.iPole=1;
+    let prevX=80, t=0;
+    st.innerHTML=`<canvas id="iCan" class="sim-canvas" width="540" height="295"></canvas>`;
+    ct.innerHTML=`<label class="slbl">චුම්භකයේ පිහිටීම (එහා මෙහා කරන්න):</label><input id="mSl" type="range" min="40" max="260" value="80" oninput="window.mx=+this.value">
+      <div class="row"><button class="btn btn-g" onclick="window.iAuto=!window.iAuto">🔄 ස්වයංක්‍රීය චලනය ON/OFF</button><button class="btn btn-p" onclick="window.iPole*=-1">🧲 N / S ධ්‍රැව මාරු කරන්න</button></div>`;
+    const c=document.getElementById('iCan'), ctx=c.getContext('2d');
+    function loop(){
+      if(window.iAuto){t+=0.08;window.mx=150+Math.sin(t)*95;document.getElementById('mSl').value=window.mx;}
+      const vel=(window.mx-prevX)*window.iPole; prevX=window.mx;
+      ctx.clearRect(0,0,540,295);
+      ctx.strokeStyle='#f59e0b';ctx.lineWidth=4;for(let i=0;i<7;i++){ctx.beginPath();ctx.ellipse(220+i*14,175,8,40,0,0,7);ctx.stroke();}
+      ctx.fillStyle=window.iPole>0?'#ef4444':'#3b82f6';ctx.fillRect(window.mx,155,48,40);
+      ctx.fillStyle=window.iPole>0?'#3b82f6':'#ef4444';ctx.fillRect(window.mx+48,155,48,40);
+      ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(window.iPole>0?'N':'S',window.mx+18,180);ctx.fillText(window.iPole>0?'S':'N',window.mx+66,180);
+      ctx.strokeStyle='#cbd5e1';ctx.lineWidth=3;ctx.beginPath();ctx.arc(430,115,48,0,7);ctx.stroke();
+      const ang=-Math.PI/2+Math.max(-1,Math.min(1,vel*0.09));
+      ctx.strokeStyle='#22c55e';ctx.beginPath();ctx.moveTo(430,115);ctx.lineTo(430+Math.cos(ang)*38,115+Math.sin(ang)*38);ctx.stroke();
+      ob.innerHTML=Math.abs(vel)>0.5?`⚡ <b>විද්‍යුත් ගාමක බලය ප්‍රේරණය වේ!</b> ගැල්වනෝමීටර කටුව උත්ක්‍රමණය වේ.`:`චුම්භකය නිශ්චල විට ප්‍රේරිත ධාරාව ශුන්‍ය වේ (චුම්භකය චලනය කරන්න!).`;
+      activeRaf=requestAnimationFrame(loop);
+    }loop();
+  }
+}
+
+renderList();
+loadActivity('g10_1_2');
+</script>
+</body>
+</html>
+
+
